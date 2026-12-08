@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Walimatul 'Ursy — Dila &amp; Samsul (Edisi Taman Bunga Pesantren)</title>
+
+    <!-- Google Fonts Non-Blocking dengan Fallback Font Sistem Elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+    <style>
+        /* =====================================================================
+           1. VARIABEL DESIGN TOKENS & RESET DASAR
+           ===================================================================== */
+        :root {
+            --emerald-deep: #071913;
+            --emerald-mid: #0e2e23;
+            --emerald-card: rgba(14, 46, 35, 0.86);
+            --gold-primary: #d4af37;
+            --gold-light: #f6e29c;
+            --gold-dark: #9c791c;
+            --ivory-warm: #fdfaf3;
+            --ivory-muted: #dfd4be;
+            --rose-blush: #f4b8c8;
+            --rose-deep: #d97c96;
+            --font-arab: 'Amiri', Georgia, serif;
+            --font-title: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--emerald-deep);
+            color: var(--ivory-warm);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Kanvas 3D Perspektif Penuh di Latar Belakang */
+        #pesantren-3d-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            display: block;
+            touch-action: pan-y;
+            cursor: grab;
+            pointer-events: none;
+        }
+
+        body.garden-view-mode #pesantren-3d-canvas {
+            pointer-events: auto;
+            touch-action: none;
+        }
+
+        #pesantren-3d-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Pola Geometris Islami Halus */
+        .islamic-pattern-bg {
+            background-image:
+                radial-gradient(rgba(212, 175, 55, 0.11) 1px, transparent 1px),
+                radial-gradient(rgba(244, 184, 200, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        /* =====================================================================
+           2. UTILITAS TIPOGRAFI & KOMPONEN KARTU ZAMRUD BERBINGKAI EMAS
+           ===================================================================== */
+        .font-arab { font-family: var(--font-arab); }
+        .font-title { font-family: var(--font-title); }
+        .font-serif { font-family: var(--font-serif); }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f9e8ad 0%, #d4af37 50%, #f3d574 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: var(--gold-light);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .emerald-card {
+            background: linear-gradient(165deg, rgba(14, 46, 35, 0.85) 0%, rgba(7, 25, 19, 0.92) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 26px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(246, 226, 156, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Bingkai Lengkungan Mihrab Pesantren */
+        .mihrab-card {
+            border-radius: 220px 220px 26px 26px;
+            border: 1.5px solid rgba(212, 175, 55, 0.48);
+        }
+
+        .mihrab-card::after {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border-radius: 214px 214px 20px 20px;
+            border: 1px dashed rgba(246, 226, 156, 0.25);
+            pointer-events: none;
+        }
+
+        /* Tombol Emas Utama */
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #e0be53 0%, #b88e22 100%);
+            color: #071913;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(212, 175, 55, 0.5);
+            filter: brightness(1.06);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(7, 25, 19, 0.85);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 11px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(20, 62, 47, 0.95);
+            border-color: var(--gold-primary);
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: linear-gradient(135deg, #169c8b 0%, #0d6e61 100%);
+            color: #ffffff;
+            border: 1px solid rgba(110, 231, 183, 0.35);
+            border-radius: 14px;
+            padding: 13px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-whatsapp:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        /* =====================================================================
+           3. SAMPUL GERBANG PEMBUKA (COVER GATE) — NUANSA ZAMRUD & EMAS ELEGAN
+           ===================================================================== */
+        #cover-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at 50% 30%, rgba(16, 52, 40, 0.92), rgba(5, 18, 14, 0.96));
+            transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
+            overflow-y: auto;
+        }
+
+        #cover-gate.gate-opened {
+            transform: translateY(-105%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cover-box {
+            max-width: 440px;
+            width: 100%;
+            padding: 42px 28px 36px;
+            text-align: center;
+            margin: auto;
+        }
+
+        /* Animasi Ornamen Bunga & Kubah */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes flowerSway {
+            0%, 100% { transform: rotate(-2deg) scale(1); }
+            50% { transform: rotate(2.5deg) scale(1.02); }
+        }
+
+        .animate-float { animation: floatGentle 4.5s ease-in-out infinite; }
+        .floral-corner {
+            position: absolute;
+            width: 112px;
+            height: 112px;
+            pointer-events: none;
+            z-index: 1;
+            animation: flowerSway 6s ease-in-out infinite;
+        }
+        .floral-tl { top: -6px; left: -6px; }
+        .floral-tr { top: -6px; right: -6px; transform: scaleX(-1); animation: none; }
+        .floral-bl { bottom: -6px; left: -6px; transform: scaleY(-1); animation: none; }
+        .floral-br { bottom: -6px; right: -6px; transform: scale(-1, -1); animation: none; }
+
+        /* Karangan Bunga Lengkungan Atas & Sekitar Tombol Buka Undangan */
+        .cover-top-garland {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 78px;
+            margin: -18px auto 4px;
+            pointer-events: none;
+            z-index: 3;
+            animation: flowerSway 5.5s ease-in-out infinite;
+        }
+
+        .btn-floral-wrap {
+            position: relative;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-top-bouquet {
+            position: relative;
+            width: 190px;
+            height: 44px;
+            margin: 0 auto -16px;
+            z-index: 4;
+            pointer-events: none;
+            animation: floatGentle 4s ease-in-out infinite;
+        }
+
+        /* Kanvas Kelopak Bunga Jatuh Khusus Layar Sampul */
+        #cover-petals-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 62;
+        }
+
+        /* =====================================================================
+           4. LAYOUT KONTEN UTAMA & RESPONSIVITAS
+           ===================================================================== */
+        #main-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 36px 18px 110px;
+            display: flex;
+            flex-direction: column;
+            gap: 56px;
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        body.garden-view-mode #main-content {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .section-eyebrow {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--gold-primary);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: clamp(1.5rem, 4vw, 2.15rem);
+            color: var(--ivory-warm);
+            font-weight: 700;
+        }
+
+        .section-sub {
+            font-size: 0.85rem;
+            color: var(--ivory-muted);
+            margin-top: 6px;
+        }
+
+        /* Grid 2 Kolom Responsif */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 720px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 28px;
+            }
+            #main-content {
+                padding: 52px 24px 120px;
+                gap: 72px;
+            }
+        }
+
+        /* Kartu Mempelai 3D Tilt */
+        .bride-groom-card {
+            padding: 46px 26px 40px;
+            text-align: center;
+            transition: transform 0.2s ease-out;
+        }
+
+        .emblem-ring {
+            position: relative;
+            width: 158px;
+            height: 158px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-photo-frame {
+            position: relative;
+            width: 122px;
+            height: 122px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.28), rgba(7, 25, 19, 0.96));
+            border: 3px solid rgba(212, 175, 55, 0.85);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(212, 175, 55, 0.18);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .bride-groom-card:hover .profile-photo-img {
+            transform: scale(1.06);
+        }
+
+        .profile-fallback-monogram {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-arab);
+            font-size: 2.3rem;
+            color: var(--gold-light);
+            background: radial-gradient(circle at 30% 30%, #174c39, #061812);
+        }
+
+        /* Pratinjau Pasangan Mini di Sampul */
+        .cover-couple-avatars {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 16px;
+        }
+
+        .mini-avatar-circle {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            background: #0b2b20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-arab);
+            font-size: 1.25rem;
+            color: var(--gold-light);
+        }
+
+        .mini-avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .badge-rose {
+            background: rgba(244, 184, 200, 0.16);
+            border: 1px solid rgba(244, 184, 200, 0.45);
+            color: var(--rose-blush);
+        }
+
+        .badge-gold {
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--gold-light);
+        }
+
+        .divider-gold {
+            width: 72px;
+            height: 1px;
+            background: rgba(212, 175, 55, 0.38);
+            margin: 18px auto;
+        }
+
+        /* Hitung Mundur */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 540px;
+            margin: 22px auto 0;
+        }
+
+        @media (min-width: 520px) {
+            .countdown-grid { gap: 16px; }
+        }
+
+        .cd-box {
+            background: rgba(6, 22, 17, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 18px;
+            padding: 16px 8px;
+            text-align: center;
+        }
+
+        .cd-num {
+            font-family: var(--font-title);
+            font-size: clamp(1.45rem, 4.5vw, 2.35rem);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .cd-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--ivory-muted);
+            margin-top: 6px;
+        }
+
+        /* Daftar Terima Tamu */
+        .tamu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 540px) {
+            .tamu-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 780px) {
+            .tamu-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .tamu-item {
+            background: rgba(6, 22, 17, 0.82);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tamu-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: var(--gold-light);
+            font-family: var(--font-title);
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Form Inputs & Buku Tamu */
+        .form-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(5, 19, 14, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: var(--ivory-warm);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold-primary);
+        }
+
+        .wishes-scroll {
+            max-height: 340px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 4px;
+        }
+
+        .wish-card {
+            background: rgba(6, 22, 17, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            border-radius: 16px;
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        /* =====================================================================
+           5. TOMBOL KONTROL MELAYANG & TOAST NOTIFIKASI
+           ===================================================================== */
+        #floating-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 16px;
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            transition: opacity 0.5s ease;
+        }
+
+        .fab-btn {
+            min-width: 48px;
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: rgba(11, 36, 28, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            color: var(--gold-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.04);
+            border-color: var(--rose-blush);
+        }
+
+        #toast-box {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            background: rgba(10, 34, 26, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            color: var(--gold-light);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            text-align: center;
+            max-width: 90vw;
+        }
+
+        /* Banner Petunjuk Mode Taman Penuh */
+        #garden-mode-banner {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 40;
+            background: rgba(10, 34, 26, 0.88);
+            border: 1px solid rgba(244, 184, 200, 0.5);
+            color: var(--ivory-warm);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        body.garden-view-mode #garden-mode-banner {
+            display: flex;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         KANVAS 3D PERSPEKTIF TAMAN BUNGA & SERAMBI PESANTREN (100% MANDIRI)
+         ===================================================================== -->
+    <canvas id="pesantren-3d-canvas"></canvas>
+
+    <!-- Audio Latar dari Google Drive (dengan Fallback Synthesizer Otomatis) -->
+    <audio id="bg-drive-audio" loop preload="auto">
+        <source src="./lagu.mp3" type="audio/mpeg">
+        <source src="https://drive.google.com/uc?export=download&id=1RbBjFZ7GgAjwjeW13EXgUlk_VgnDzH_d" type="audio/mpeg">
+    </audio>
+
+    <!-- Definisi Ornamen Buket Bunga SVG untuk Sudut Kartu -->
+    <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+        <defs>
+            <g id="bouquet-ornament">
+                <!-- Sulur Ranting & Daun Zaitun Zamrud -->
+                <path d="M10,108 Q36,62 108,12" fill="none" stroke="#2d7a5e" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M22,90 Q6,78 15,62 Q30,70 22,90 Z" fill="#18543f" stroke="#d4af37" stroke-width="0.6"/>
+                <path d="M46,68 Q26,48 40,34 Q55,45 46,68 Z" fill="#236b51" stroke="#d4af37" stroke-width="0.6"/>
+                <path d="M74,45 Q60,22 78,13 Q89,28 74,45 Z" fill="#18543f" stroke="#d4af37" stroke-width="0.6"/>
+                <path d="M42,80 Q65,90 73,74 Q57,65 42,80 Z" fill="#236b51" stroke="#d4af37" stroke-width="0.6"/>
+                <!-- Mawar Merah Muda Lembut (Blush Pink) -->
+                <circle cx="34" cy="74" r="15" fill="#d97c96"/>
+                <circle cx="34" cy="74" r="10.5" fill="#f4b8c8"/>
+                <circle cx="34" cy="74" r="4.5" fill="#f6e29c"/>
+                <!-- Peony Melati Putih -->
+                <circle cx="62" cy="49" r="12.5" fill="#fdfaf3"/>
+                <circle cx="62" cy="49" r="7.5" fill="#f6e29c" opacity="0.7"/>
+                <circle cx="62" cy="49" r="3" fill="#d4af37"/>
+                <!-- Kuntum Bunga Kecil -->
+                <circle cx="88" cy="27" r="7.5" fill="#f4b8c8"/>
+                <circle cx="88" cy="27" r="2.8" fill="#fdfaf3"/>
+                <circle cx="18" cy="96" r="6.5" fill="#fdfaf3"/>
+                <circle cx="18" cy="96" r="2.2" fill="#d4af37"/>
+                <circle cx="52" cy="31" r="4.5" fill="#f6e29c"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Notifikasi Mengambang -->
+    <div id="toast-box">✨ <span id="toast-text">Notifikasi</span></div>
+
+    <!-- Banner Saat Mode Taman Penuh Aktif -->
+    <div id="garden-mode-banner">
+        <span>👰🤵</span>
+        <span>Sepasang pengantin berjalan di taman pesantren • Geser layar untuk melihat sekeliling</span>
+    </div>
+
+    <!-- =====================================================================
+         1. GERBANG PEMBUKA (SAMPUL WALIMATUL 'URSY)
+         ===================================================================== -->
+    <section id="cover-gate" class="islamic-pattern-bg">
+        <!-- Kanvas Efek Kelopak Bunga Jatuh di Layar Sampul -->
+        <canvas id="cover-petals-canvas"></canvas>
+
+        <div class="emerald-card mihrab-card cover-box">
+            <!-- Ornamen Buket Bunga di Keempat Sudut -->
+            <svg class="floral-corner floral-tl" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+            <svg class="floral-corner floral-tr" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+            <svg class="floral-corner floral-bl" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+            <svg class="floral-corner floral-br" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+
+            <!-- Lengkungan Karangan Bunga Lebat di Bagian Atas Sampul -->
+            <div class="cover-top-garland" aria-hidden="true">
+                <svg viewBox="0 0 340 82" width="100%" height="100%" style="overflow:visible;">
+                    <!-- Ranting Lengkungan Atas -->
+                    <path d="M22,68 Q170,-12 318,68" fill="none" stroke="#2d7a5e" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M48,56 Q170,4 292,56" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+                    <!-- Dedaunan Hijau Zamrud -->
+                    <ellipse cx="44" cy="54" rx="13" ry="6" transform="rotate(-32 44 54)" fill="#18543f" stroke="#d4af37" stroke-width="0.6"/>
+                    <ellipse cx="86" cy="34" rx="14" ry="6.5" transform="rotate(-20 86 34)" fill="#236b51" stroke="#d4af37" stroke-width="0.6"/>
+                    <ellipse cx="132" cy="19" rx="14" ry="6" transform="rotate(-8 132 19)" fill="#18543f" stroke="#d4af37" stroke-width="0.6"/>
+                    <ellipse cx="208" cy="19" rx="14" ry="6" transform="rotate(8 208 19)" fill="#18543f" stroke="#d4af37" stroke-width="0.6"/>
+                    <ellipse cx="254" cy="34" rx="14" ry="6.5" transform="rotate(20 254 34)" fill="#236b51" stroke="#d4af37" stroke-width="0.6"/>
+                    <ellipse cx="296" cy="54" rx="13" ry="6" transform="rotate(32 296 54)" fill="#18543f" stroke="#d4af37" stroke-width="0.6"/>
+                    <!-- Bunga Utama Tengah (Mawar & Peony) -->
+                    <circle cx="170" cy="18" r="16" fill="#d97c96"/>
+                    <circle cx="170" cy="18" r="11" fill="#f4b8c8"/>
+                    <circle cx="170" cy="18" r="4.5" fill="#f6e29c"/>
+                    <!-- Bunga Pendamping Kiri & Kanan -->
+                    <circle cx="144" cy="24" r="12" fill="#fdfaf3"/>
+                    <circle cx="144" cy="24" r="6.5" fill="#f6e29c" opacity="0.75"/>
+                    <circle cx="144" cy="24" r="2.8" fill="#d4af37"/>
+                    <circle cx="196" cy="24" r="12" fill="#fdfaf3"/>
+                    <circle cx="196" cy="24" r="6.5" fill="#f6e29c" opacity="0.75"/>
+                    <circle cx="196" cy="24" r="2.8" fill="#d4af37"/>
+                    <!-- Mawar Samping -->
+                    <circle cx="114" cy="30" r="11" fill="#d97c96"/>
+                    <circle cx="114" cy="30" r="7" fill="#f4b8c8"/>
+                    <circle cx="226" cy="30" r="11" fill="#d97c96"/>
+                    <circle cx="226" cy="30" r="7" fill="#f4b8c8"/>
+                    <!-- Kuntum Melati & Emas -->
+                    <circle cx="76" cy="42" r="9" fill="#fdfaf3"/>
+                    <circle cx="76" cy="42" r="3" fill="#d4af37"/>
+                    <circle cx="264" cy="42" r="9" fill="#fdfaf3"/>
+                    <circle cx="264" cy="42" r="3" fill="#d4af37"/>
+                    <circle cx="38" cy="58" r="7.5" fill="#f4b8c8"/>
+                    <circle cx="302" cy="58" r="7.5" fill="#f4b8c8"/>
+                </svg>
+            </div>
+
+            <!-- Kubah Masjid & Kaligrafi Bismillah -->
+            <div class="animate-float" style="position:relative;z-index:2;margin-bottom:10px;">
+                <svg viewBox="0 0 120 75" width="76" height="48" style="margin:0 auto 4px;display:block;" fill="none">
+                    <path d="M60 5 C60 5 64 14 60 19 C56 14 60 5 60 5 Z" fill="#d4af37"/>
+                    <circle cx="60" cy="23" r="3" fill="#f6e29c"/>
+                    <path d="M26 60 C26 37 42 26 60 26 C78 26 94 37 94 60 Z" fill="rgba(212,175,55,0.16)" stroke="#d4af37" stroke-width="1.5"/>
+                    <path d="M16 66 L104 66" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <p class="font-arab" style="font-size:1.45rem;color:var(--gold-light);letter-spacing:0.04em;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+            </div>
+
+            <p style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.28em;color:var(--gold-primary);font-weight:700;margin-bottom:8px;position:relative;z-index:2;">
+                Walimatul &lsquo;Ursy
+            </p>
+
+            <!-- Pratinjau Foto Pengantin di Sampul -->
+            <div class="cover-couple-avatars" style="position:relative;z-index:2;">
+                <div class="mini-avatar-circle" title="Nur Fadilah (Dila)">
+                    <img src="https://drive.google.com/thumbnail?id=1N6-kfyc-8oiegNyUo3ElyUD8-7CNn5ya&sz=w300"
+                         alt="Dila"
+                         onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/1N6-kfyc-8oiegNyUo3ElyUD8-7CNn5ya';}else{this.style.display='none';this.parentElement.innerHTML='<span>د</span>';}">
+                </div>
+                <span style="color:var(--rose-blush);font-size:1.1rem;">🌸</span>
+                <div class="mini-avatar-circle" title="Samsul Arifin (Samsul)">
+                    <img src="https://drive.google.com/thumbnail?id=19qebv64s8ud1vNsWv8efFeEpADIGD8RG&sz=w300"
+                         alt="Samsul"
+                         onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/19qebv64s8ud1vNsWv8efFeEpADIGD8RG';}else{this.style.display='none';this.parentElement.innerHTML='<span>س</span>';}">
+                </div>
+            </div>
+
+            <h1 class="font-title gold-gradient-text" style="font-size:clamp(2.15rem, 6vw, 2.75rem);line-height:1.18;margin-bottom:6px;position:relative;z-index:2;">
+                Dila <span style="font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:1.85rem;">&amp;</span> Samsul
+            </h1>
+
+            <p class="font-serif" style="font-style:italic;color:var(--ivory-muted);font-size:0.95rem;margin-bottom:20px;position:relative;z-index:2;">
+                Kamis, 11 Maret 2027 M &bull; 02 Syawal 1448 H
+            </p>
+
+            <!-- Kotak Sapaan Tamu Khusus -->
+            <div style="background:rgba(5,18,13,0.82);border:1px solid rgba(212,175,55,0.34);border-radius:18px;padding:15px 16px;margin-bottom:16px;position:relative;z-index:2;">
+                <p style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--ivory-muted);margin-bottom:4px;">
+                    Kepada Yth. Bapak/Ibu/Saudara/i
+                </p>
+                <p id="cover-guest-name" class="font-serif" style="font-size:1.25rem;font-weight:700;color:var(--gold-light);margin-bottom:4px;">
+                    Tamu Undangan Kehormatan
+                </p>
+                <p style="font-size:0.75rem;color:var(--ivory-muted);">
+                    Di Tempat &bull; Dusun Panteh Kr. Panasan, Blega
+                </p>
+            </div>
+
+            <!-- Hiasan Buket Bunga Tepat di Atas Tombol Buka Undangan -->
+            <div class="btn-floral-wrap" style="position:relative;z-index:3;">
+                <div class="btn-top-bouquet" aria-hidden="true">
+                    <svg viewBox="0 0 190 46" width="100%" height="100%" style="overflow:visible;">
+                        <path d="M25,36 Q95,12 165,36" fill="none" stroke="#2d7a5e" stroke-width="2.4" stroke-linecap="round"/>
+                        <ellipse cx="52" cy="28" rx="11" ry="5" transform="rotate(-18 52 28)" fill="#18543f" stroke="#d4af37" stroke-width="0.5"/>
+                        <ellipse cx="138" cy="28" rx="11" ry="5" transform="rotate(18 138 28)" fill="#18543f" stroke="#d4af37" stroke-width="0.5"/>
+                        <circle cx="95" cy="20" r="12" fill="#d97c96"/>
+                        <circle cx="95" cy="20" r="8" fill="#f4b8c8"/>
+                        <circle cx="95" cy="20" r="3.2" fill="#f6e29c"/>
+                        <circle cx="74" cy="24" r="9" fill="#fdfaf3"/>
+                        <circle cx="74" cy="24" r="3.5" fill="#d4af37"/>
+                        <circle cx="116" cy="24" r="9" fill="#fdfaf3"/>
+                        <circle cx="116" cy="24" r="3.5" fill="#d4af37"/>
+                        <circle cx="56" cy="31" r="6" fill="#f4b8c8"/>
+                        <circle cx="134" cy="31" r="6" fill="#f4b8c8"/>
+                    </svg>
+                </div>
+
+                <button id="open-invitation-btn" type="button" class="btn-gold" style="width:100%;position:relative;z-index:3;">
+                    <span>🌸</span>
+                    <span>Buka Undangan</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. TOMBOL KONTROL MELAYANG (MUSIK GAMBUS & MODE TAMAN BUNGA 3D PENUH)
+         ===================================================================== -->
+    <div id="floating-controls" class="hidden">
+        <button id="toggle-garden-btn" type="button" class="fab-btn" title="Sembunyikan/Tampilkan Kartu Undangan">
+            <span id="garden-icon">🌺</span>
+            <span id="garden-label">Mode Taman 3D</span>
+        </button>
+        <button id="toggle-audio-btn" type="button" class="fab-btn" title="Putar / Jeda Musik Latar">
+            <span id="audio-icon">🎵</span>
+            <span id="audio-label">Musik Aktif</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         3. KONTEN UTAMA UNDANGAN DIGITAL
+         ===================================================================== -->
+    <main id="main-content">
+
+        <!-- BAGIAN A: SALAM PEMBUKA & AYAT SUCI AL-QUR'AN -->
+        <section class="emerald-card" style="padding:36px 24px;text-align:center;">
+            <svg class="floral-corner floral-tl" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+            <svg class="floral-corner floral-tr" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+
+            <p class="font-arab" style="font-size:1.75rem;color:var(--gold-light);margin-bottom:10px;position:relative;z-index:2;">
+                السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+            </p>
+            <p style="font-size:0.9rem;color:var(--ivory-muted);max-width:600px;margin:0 auto 22px;position:relative;z-index:2;">
+                Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:
+            </p>
+
+            <div style="background:rgba(5,19,14,0.75);border:1px solid rgba(212,175,55,0.28);border-radius:20px;padding:22px 18px;max-width:650px;margin:0 auto;position:relative;z-index:2;">
+                <p class="font-arab" style="font-size:1.45rem;line-height:2.15;color:var(--ivory-warm);margin-bottom:12px;">
+                    وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                </p>
+                <p class="font-serif" style="font-style:italic;font-size:0.95rem;color:var(--ivory-muted);margin-bottom:8px;">
+                    &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.&rdquo;
+                </p>
+                <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold-primary);font-weight:700;">
+                    &mdash; QS. Ar-Rum : 21 &mdash;
+                </span>
+            </div>
+        </section>
+
+        <!-- BAGIAN B: PROFIL KEDUA MEMPELAI -->
+        <section>
+            <div class="section-header">
+                <span class="section-eyebrow">Mempelai Berbahagia</span>
+                <h2 class="section-title">Putra &amp; Putri Pilihan</h2>
+            </div>
+
+            <div class="grid-2">
+                <!-- Mempelai Wanita -->
+                <article class="emerald-card mihrab-card bride-groom-card">
+                    <svg class="floral-corner floral-bl" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+                    <svg class="floral-corner floral-br" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+
+                    <div class="emblem-ring" style="position:relative;z-index:2;">
+                        <!-- Bingkai Foto Mempelai Wanita -->
+                        <div class="profile-photo-frame">
+                            <img src="https://drive.google.com/thumbnail?id=1N6-kfyc-8oiegNyUo3ElyUD8-7CNn5ya&sz=w600"
+                                 alt="Foto Nur Fadilah (Dila)"
+                                 class="profile-photo-img"
+                                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/1N6-kfyc-8oiegNyUo3ElyUD8-7CNn5ya';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">
+                            <div class="profile-fallback-monogram" style="display:none;">
+                                <span>د</span>
+                            </div>
+                        </div>
+                        <!-- Ornamen Mahkota Bunga di Sekitar Bingkai Foto -->
+                        <svg viewBox="0 0 160 160" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+                            <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
+                            <circle cx="32" cy="126" r="10" fill="#d97c96"/>
+                            <circle cx="32" cy="126" r="6" fill="#f4b8c8"/>
+                            <circle cx="48" cy="138" r="8" fill="#fdfaf3"/>
+                            <circle cx="128" cy="126" r="10" fill="#d97c96"/>
+                            <circle cx="128" cy="126" r="6" fill="#f4b8c8"/>
+                            <circle cx="112" cy="138" r="8" fill="#fdfaf3"/>
+                            <circle cx="80" cy="144" r="6.5" fill="#f6e29c"/>
+                        </svg>
+                    </div>
+
+                    <span class="badge-pill badge-rose" style="position:relative;z-index:2;">Mempelai Wanita</span>
+                    <h3 class="font-title gold-gradient-text" style="font-size:1.75rem;margin-bottom:4px;position:relative;z-index:2;">
+                        Nur Fadilah
+                    </h3>
+                    <p class="font-serif" style="font-style:italic;color:var(--rose-blush);font-size:1.05rem;position:relative;z-index:2;">
+                        ( Dila )
+                    </p>
+
+                    <div class="divider-gold"></div>
+
+                    <p style="font-size:0.84rem;color:var(--ivory-muted);position:relative;z-index:2;">
+                        Putri Kelima dari Pasangan:
+                    </p>
+                    <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);margin-top:4px;position:relative;z-index:2;">
+                        Bapak Sahe <span style="color:var(--gold-light);font-weight:400;">(Almarhum)</span>
+                        </p>
+                    <p style="font-size:1.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">
+                    &
+                    </p>
+                    <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">
+                        Ibu Fatimah
+                    </p>
+                </article>
+
+                <!-- Mempelai Pria -->
+                <article class="emerald-card mihrab-card bride-groom-card">
+                    <svg class="floral-corner floral-bl" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+                    <svg class="floral-corner floral-br" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+
+                    <div class="emblem-ring" style="position:relative;z-index:2;">
+                        <!-- Bingkai Foto Mempelai Pria -->
+                        <div class="profile-photo-frame">
+                            <img src="https://drive.google.com/thumbnail?id=19qebv64s8ud1vNsWv8efFeEpADIGD8RG&sz=w600"
+                                 alt="Foto Samsul Arifin (Samsul)"
+                                 class="profile-photo-img"
+                                 onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/19qebv64s8ud1vNsWv8efFeEpADIGD8RG';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">
+                            <div class="profile-fallback-monogram" style="display:none;">
+                                <span>س</span>
+                            </div>
+                        </div>
+                        <!-- Ornamen Mahkota Bunga di Sekitar Bingkai Foto -->
+                        <svg viewBox="0 0 160 160" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+                            <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1" stroke-dasharray="4 4"/>
+                            <circle cx="32" cy="126" r="10" fill="#d97c96"/>
+                            <circle cx="32" cy="126" r="6" fill="#f4b8c8"/>
+                            <circle cx="48" cy="138" r="8" fill="#fdfaf3"/>
+                            <circle cx="128" cy="126" r="10" fill="#d97c96"/>
+                            <circle cx="128" cy="126" r="6" fill="#f4b8c8"/>
+                            <circle cx="112" cy="138" r="8" fill="#fdfaf3"/>
+                            <circle cx="80" cy="144" r="6.5" fill="#f6e29c"/>
+                        </svg>
+                    </div>
+
+                    <span class="badge-pill badge-gold" style="position:relative;z-index:2;">Mempelai Pria</span>
+                    <h3 class="font-title gold-gradient-text" style="font-size:1.75rem;margin-bottom:4px;position:relative;z-index:2;">
+                        Samsul Arifin
+                    </h3>
+                    <p class="font-serif" style="font-style:italic;color:var(--gold-light);font-size:1.05rem;position:relative;z-index:2;">
+                        ( Samsul )
+                    </p>
+
+                    <div class="divider-gold"></div>
+
+                    <p style="font-size:0.84rem;color:var(--ivory-muted);position:relative;z-index:2;">
+                        Putra Ketiga dari Pasangan:
+                    </p>
+                    <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);margin-top:4px;position:relative;z-index:2;">
+                        Bapak Tosan
+                    </p>
+                    </p>
+                    <p style="font-size:1.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">
+                    &
+                    <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">
+                        Ibu Mayunah
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- BAGIAN C: HITUNG MUNDUR MENUJU HARI BAHAGIA -->
+        <section class="emerald-card" style="padding:34px 20px;text-align:center;">
+            <span class="section-eyebrow">Menghitung Hari Bahagia</span>
+            <h2 class="section-title" style="font-size:1.45rem;">Menuju Akad Nikah</h2>
+            <p style="font-size:0.82rem;color:var(--ivory-muted);margin-top:4px;">
+                Kamis, 11 Maret 2027 M / 02 Syawal 1448 H &bull; Pukul 18:00 WIB
+            </p>
+
+            <div class="countdown-grid">
+                <div class="cd-box">
+                    <div id="cd-days" class="cd-num gold-gradient-text">00</div>
+                    <div class="cd-label">Hari</div>
+                </div>
+                <div class="cd-box">
+                    <div id="cd-hours" class="cd-num gold-gradient-text">00</div>
+                    <div class="cd-label">Jam</div>
+                </div>
+                <div class="cd-box">
+                    <div id="cd-minutes" class="cd-num gold-gradient-text">00</div>
+                    <div class="cd-label">Menit</div>
+                </div>
+                <div class="cd-box">
+                    <div id="cd-seconds" class="cd-num gold-gradient-text">00</div>
+                    <div class="cd-label">Detik</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN D: RANGKAIAN ACARA (AKAD NIKAH & RESEPSI) -->
+        <section>
+            <div class="section-header">
+                <span class="section-eyebrow">Waktu &amp; Tempat</span>
+                <h2 class="section-title">Rangkaian Acara</h2>
+                <p class="section-sub">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
+            </div>
+
+            <div class="grid-2">
+                <!-- Kartu Akad Nikah -->
+                <div class="emerald-card" style="padding:32px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <svg class="floral-corner floral-tr" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+                    <div style="position:relative;z-index:2;">
+                        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+                            <div style="width:44px;height:44px;border-radius:14px;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.45);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+                                🕌
+                            </div>
+                            <div>
+                                <h3 class="font-title gold-gradient-text" style="font-size:1.35rem;">Akad Nikah</h3>
+                                <span style="font-size:0.74rem;color:var(--rose-blush);">Sakral &amp; Khidmat</span>
+                            </div>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;">
+                            <div style="background:rgba(5,19,14,0.72);padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,0.2);">
+                                <div style="font-size:0.72rem;color:var(--gold-primary);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;">Hari &amp; Tanggal</div>
+                                <div style="font-weight:600;color:var(--ivory-warm);margin-top:2px;">Kamis, 11 Maret 2027 M</div>
+                                <div style="font-size:0.82rem;color:var(--gold-light);">02 Syawal 1448 H</div>
+                            </div>
+
+                            <div style="background:rgba(5,19,14,0.72);padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,0.2);">
+                                <div style="font-size:0.72rem;color:var(--gold-primary);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;">Waktu</div>
+                                <div style="font-weight:600;color:var(--ivory-warm);margin-top:2px;">Pukul 18:00 WIB &ndash; Selesai</div>
+                            </div>
+
+                            <div style="background:rgba(5,19,14,0.72);padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,0.2);">
+                                <div style="font-size:0.72rem;color:var(--gold-primary);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;">Tempat</div>
+                                <div style="font-weight:600;color:var(--ivory-warm);margin-top:2px;">Kediaman Mempelai Wanita</div>
+                                <div style="font-size:0.84rem;color:var(--ivory-muted);">Panteh Kr. Panasan, Blega, Bangkalan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;position:relative;z-index:2;">
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Dila+%26+Samsul&dates=20270311T110000Z/20270311T130000Z&details=Walimatul+Ursy+Nur+Fadilah+%26+Samsul+Arifin&location=Panteh+Kr.+Panasan,+Blega,+Bangkalan" target="_blank" rel="noopener noreferrer" class="btn-outline-gold" style="width:100%;">
+                            <span>📅</span>
+                            <span>Simpan Jadwal Akad</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kartu Resepsi -->
+                <div class="emerald-card" style="padding:32px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <svg class="floral-corner floral-tr" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+                    <div style="position:relative;z-index:2;">
+                        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+                            <div style="width:44px;height:44px;border-radius:14px;background:rgba(244,184,200,0.16);border:1px solid rgba(244,184,200,0.45);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+                                🌸
+                            </div>
+                            <div>
+                                <h3 class="font-title gold-gradient-text" style="font-size:1.35rem;">Resepsi</h3>
+                                <span style="font-size:0.74rem;color:var(--rose-blush);">Walimatul &lsquo;Ursy</span>
+                            </div>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;">
+                            <div style="background:rgba(5,19,14,0.72);padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,0.2);">
+                                <div style="font-size:0.72rem;color:var(--gold-primary);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;">Hari &amp; Tanggal</div>
+                                <div style="font-weight:600;color:var(--ivory-warm);margin-top:2px;">Senin, 15 Maret 2027 M</div>
+                                <div style="font-size:0.82rem;color:var(--gold-light);">06 Syawal 1448 H</div>
+                            </div>
+
+                            <div style="background:rgba(5,19,14,0.72);padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,0.2);">
+                                <div style="font-size:0.72rem;color:var(--gold-primary);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;">Waktu</div>
+                                <div style="font-weight:600;color:var(--ivory-warm);margin-top:2px;">Pukul 01:00 WIB &ndash; Selesai</div>
+                            </div>
+
+                            <div style="background:rgba(5,19,14,0.72);padding:12px 14px;border-radius:14px;border:1px solid rgba(212,175,55,0.2);">
+                                <div style="font-size:0.72rem;color:var(--gold-primary);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;">Alamat Lokasi</div>
+                                <div style="font-weight:600;color:var(--ivory-warm);margin-top:2px;">Dusun Panteh Kr. Panasan</div>
+                                <div style="font-size:0.84rem;color:var(--ivory-muted);">Kec. Blega, Kab. Bangkalan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;position:relative;z-index:2;">
+                        <a href="https://maps.app.goo.gl/6wAf9XgsuMFdzYCH8" target="_blank" rel="noopener noreferrer" class="btn-gold" style="width:100%;border-radius:14px;padding:12px 18px;font-size:0.88rem;">
+                            <span>📍</span>
+                            <span>Buka Google Maps Lokasi</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN E: DAFTAR TERIMA TAMU -->
+        <section class="emerald-card" style="padding:32px 24px;">
+            <svg class="floral-corner floral-tl" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+            <svg class="floral-corner floral-tr" viewBox="0 0 120 120"><use href="#bouquet-ornament"/></svg>
+
+            <div class="section-header" style="position:relative;z-index:2;">
+                <span class="section-eyebrow">Keluarga &amp; Panitia Penyambut</span>
+                <h2 class="section-title" style="font-size:1.55rem;">Terima Tamu</h2>
+            </div>
+
+            <div class="tamu-grid" style="position:relative;z-index:2;">
+                <div class="tamu-item">
+                    <span class="tamu-num">1</span>
+                    <span style="font-weight:600;color:var(--ivory-warm);">Nur Fadilah</span>
+                </div>
+                <div class="tamu-item">
+                    <span class="tamu-num">2</span>
+                    <span style="font-weight:600;color:var(--ivory-warm);">Istiqomah</span>
+                </div>
+                <div class="tamu-item">
+                    <span class="tamu-num">3</span>
+                    <span style="font-weight:600;color:var(--ivory-warm);">Nailatul Magfiroh</span>
+                </div>
+                <div class="tamu-item">
+                    <span class="tamu-num">4</span>
+                    <span style="font-weight:600;color:var(--ivory-warm);">Maulidah</span>
+                </div>
+                <div class="tamu-item">
+                    <span class="tamu-num">5</span>
+                    <span style="font-weight:600;color:var(--ivory-warm);">Sakinah</span>
+                </div>
+                <div class="tamu-item">
+                    <span class="tamu-num">6</span>
+                    <span style="font-weight:600;color:var(--ivory-warm);">Husnul Khotimah</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN F: KONFIRMASI KEHADIRAN (RSVP WHATSAPP) & DOA RESTU -->
+        <section>
+            <div class="section-header">
+                <span class="section-eyebrow">Konfirmasi &amp; Doa</span>
+                <h2 class="section-title">RSVP &amp; Ucapan Restu</h2>
+            </div>
+
+            <div class="grid-2">
+                <!-- Form RSVP & Kirim Ucapan -->
+                <div class="emerald-card" style="padding:28px 22px;">
+                    <h3 class="font-title gold-gradient-text" style="font-size:1.2rem;margin-bottom:16px;">
+                        Kirim Doa &amp; Konfirmasi
+                    </h3>
+
+                    <form id="rsvp-form">
+                        <div class="form-group">
+                            <label class="form-label" for="guest-name-input">Nama Lengkap</label>
+                            <input type="text" id="guest-name-input" class="form-control" placeholder="Masukkan nama Anda..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="attendance-select">Konfirmasi Kehadiran</label>
+                            <select id="attendance-select" class="form-control">
+                                <option value="InsyaAllah Hadir">InsyaAllah Hadir</option>
+                                <option value="Hadir Bersama Keluarga">Hadir Bersama Keluarga</option>
+                                <option value="Maaf Belum Bisa Hadir">Maaf Belum Bisa Hadir (Kirim Doa)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="wish-textarea">Ucapan &amp; Doa untuk Kedua Mempelai</label>
+                            <textarea id="wish-textarea" rows="3" class="form-control" placeholder="Barakallahu laka wa baraka 'alaika..." required></textarea>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+                            <button type="submit" class="btn-gold" style="width:100%;border-radius:14px;padding:13px;">
+                                <span>🕊️</span>
+                                <span>Kirim ke Papan Ucapan</span>
+                            </button>
+                            <button type="button" id="send-wa-btn" class="btn-whatsapp">
+                                <span>💬</span>
+                                <span>Konfirmasi via WhatsApp</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Papan Ucapan Doa -->
+                <div class="emerald-card" style="padding:28px 22px;display:flex;flex-direction:column;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                        <h3 class="font-title gold-gradient-text" style="font-size:1.2rem;">Doa Sahabat &amp; Keluarga</h3>
+                        <span id="wishes-count" style="font-size:0.75rem;background:rgba(212,175,55,0.18);color:var(--gold-light);padding:4px 10px;border-radius:999px;">3 Ucapan</span>
+                    </div>
+
+                    <div id="wishes-list" class="wishes-scroll">
+                        <div class="wish-card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                                <strong style="color:var(--gold-light);font-size:0.9rem;">Keluarga Besar Blega</strong>
+                                <span style="font-size:0.68rem;color:#6ee7b7;background:rgba(16,185,129,0.15);padding:2px 8px;border-radius:999px;">InsyaAllah Hadir</span>
+                            </div>
+                            <p style="font-size:0.84rem;color:var(--ivory-muted);">
+                                Barakallahu lakuma wa baraka &lsquo;alaikuma wa jama&rsquo;a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah untuk Dila &amp; Samsul.
+                            </p>
+                        </div>
+
+                        <div class="wish-card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                                <strong style="color:var(--gold-light);font-size:0.9rem;">Sahabat Santri</strong>
+                                <span style="font-size:0.68rem;color:#6ee7b7;background:rgba(16,185,129,0.15);padding:2px 8px;border-radius:999px;">InsyaAllah Hadir</span>
+                            </div>
+                            <p style="font-size:0.84rem;color:var(--ivory-muted);">
+                                Selamat menempuh hidup baru Ukhti Dila dan Akhi Samsul. Semoga selalu diberkahi Allah SWT hingga ke surga-Nya.
+                            </p>
+                        </div>
+
+                        <div class="wish-card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                                <strong style="color:var(--gold-light);font-size:0.9rem;">Kerabat Kr. Panasan</strong>
+                                <span style="font-size:0.68rem;color:#6ee7b7;background:rgba(16,185,129,0.15);padding:2px 8px;border-radius:999px;">Hadir Bersama Keluarga</span>
+                            </div>
+                            <p style="font-size:0.84rem;color:var(--ivory-muted);">
+                                Semoga acara Akad dan Resepsi berjalan lancar penuh keberkahan. Aamiin Ya Rabbal &lsquo;Alamin.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN G: GENERATOR TAUTAN UNDANGAN KHUSUS TAMU -->
+        <section class="emerald-card" style="padding:26px 22px;text-align:center;">
+            <span class="section-eyebrow">Bagikan Undangan</span>
+            <h3 class="font-title gold-gradient-text" style="font-size:1.25rem;margin-bottom:6px;">
+                Buat Tautan Khusus Nama Tamu
+            </h3>
+            <p style="font-size:0.82rem;color:var(--ivory-muted);margin-bottom:16px;">
+                Ketik nama tamu untuk membuat tautan undangan personal (contoh: <code>?to=Ustadz+Ahmad</code>)
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin:0 auto;">
+                <input type="text" id="share-guest-input" class="form-control" style="flex:1;min-width:210px;" placeholder="Ketik nama tamu undangan...">
+                <button type="button" id="copy-link-btn" class="btn-gold" style="border-radius:12px;padding:12px 20px;font-size:0.86rem;">
+                    <span>🔗</span>
+                    <span>Salin Tautan</span>
+                </button>
+            </div>
+            <input type="text" id="generated-link-box" readonly style="margin-top:12px;width:100%;max-width:560px;background:rgba(5,18,13,0.9);border:1px solid rgba(212,175,55,0.25);border-radius:10px;padding:8px 12px;color:var(--gold-light);font-size:0.75rem;text-align:center;">
+        </section>
+
+        <!-- PENUTUP -->
+        <footer style="text-align:center;padding:12px 10px 24px;">
+            <p class="font-arab" style="font-size:1.5rem;color:var(--gold-light);margin-bottom:6px;">
+                وَالسَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+            </p>
+            <p style="font-size:0.84rem;color:var(--ivory-muted);margin-bottom:14px;">
+                Kami yang berbahagia, Keluarga Besar Kedua Mempelai
+            </p>
+            <h4 class="font-title gold-gradient-text" style="font-size:1.65rem;">
+                Dila &amp; Samsul
+            </h4>
+        </footer>
+
+    </main>
+
+    <!-- =====================================================================
+         4. SCRIPT UTAMA: MESIN RENDER 3D PESANTREN BUNGA + PENGANTIN BERJALAN + AUDIO
+         ===================================================================== -->
+    <script>
+        /* ---------------------------------------------------------------------
+           A. NOTIFIKASI TOAST & PARAMETER NAMA TAMU (?to=...)
+           --------------------------------------------------------------------- */
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.style.opacity = '1';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.style.opacity = '0';
+            }, 3200);
+        }
+
+        function initGuestName() {
+            const params = new URLSearchParams(window.location.search);
+            const toParam = params.get('to') || params.get('kepada');
+            if (toParam && toParam.trim().length > 0) {
+                const cleanName = toParam.trim();
+                const coverGuest = document.getElementById('cover-guest-name');
+                const rsvpInput = document.getElementById('guest-name-input');
+                if (coverGuest) coverGuest.textContent = cleanName;
+                if (rsvpInput) rsvpInput.value = cleanName;
+            }
+        }
+        initGuestName();
+
+        /* ---------------------------------------------------------------------
+           B. HITUNG MUNDUR MENUJU 11 MARET 2027 PUKUL 18:00 WIB (UTC+7)
+           --------------------------------------------------------------------- */
+        function updateCountdown() {
+            const targetTime = new Date('2027-03-11T18:00:00+07:00').getTime();
+            const now = Date.now();
+            const diff = Math.max(0, targetTime - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            const pad = (n) => String(n).padStart(2, '0');
+            const elD = document.getElementById('cd-days');
+            const elH = document.getElementById('cd-hours');
+            const elM = document.getElementById('cd-minutes');
+            const elS = document.getElementById('cd-seconds');
+
+            if (elD) elD.textContent = pad(days);
+            if (elH) elH.textContent = pad(hours);
+            if (elM) elM.textContent = pad(minutes);
+            if (elS) elS.textContent = pad(seconds);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* ---------------------------------------------------------------------
+           C. AUDIO LATAR GOOGLE DRIVE + FALLBACK SYNTHESIZER GAMBUS & SHALAWAT
+           --------------------------------------------------------------------- */
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let synthTimer = null;
+        let noteStep = 0;
+        let usingDriveAudio = false;
+
+        // Tangga Nada Hijaz / Gambus Pesantren Syahdu (dalam Hz)
+        const hijazMelody = [
+            293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 554.37, 587.33,
+            554.37, 466.16, 440.00, 392.00, 369.99, 311.13, 293.66, 220.00
+        ];
+
+        function playGambusNote(freq) {
+            if (!audioCtx || !isAudioPlaying) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc2.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                osc2.frequency.setValueAtTime(freq * 0.5, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.065, now + 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+                osc.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc2.start(now);
+                osc.stop(now + 1.4);
+                osc2.stop(now + 1.4);
+            } catch (e) {}
+        }
+
+        function startSynthFallback() {
+            usingDriveAudio = false;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                isAudioPlaying = true;
+                clearInterval(synthTimer);
+                playGambusNote(hijazMelody[noteStep % hijazMelody.length]);
+                noteStep++;
+                synthTimer = setInterval(() => {
+                    if (!isAudioPlaying) return;
+                    playGambusNote(hijazMelody[noteStep % hijazMelody.length]);
+                    noteStep++;
+                }, 780);
+                updateAudioUI(true);
+            } catch (err) {}
+        }
+
+        function startMusic() {
+            const driveAudio = document.getElementById('bg-drive-audio');
+            if (driveAudio) {
+                driveAudio.volume = 0.75;
+                const playPromise = driveAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        usingDriveAudio = true;
+                        isAudioPlaying = true;
+                        clearInterval(synthTimer);
+                        updateAudioUI(true);
+                    }).catch(() => {
+                        startSynthFallback();
+                    });
+                    return;
+                }
+            }
+            startSynthFallback();
+        }
+
+        function toggleMusic() {
+            const driveAudio = document.getElementById('bg-drive-audio');
+            if (isAudioPlaying) {
+                isAudioPlaying = false;
+                if (driveAudio && usingDriveAudio) driveAudio.pause();
+                clearInterval(synthTimer);
+                updateAudioUI(false);
+                showToast('Musik latar dijeda');
+            } else {
+                startMusic();
+                showToast('Musik latar diputar');
+            }
+        }
+
+        function updateAudioUI(playing) {
+            const icon = document.getElementById('audio-icon');
+            const label = document.getElementById('audio-label');
+            if (icon) icon.textContent = playing ? '🎵' : '🔇';
+            if (label) label.textContent = playing ? 'Musik Aktif' : 'Putar Musik';
+        }
+
+        document.getElementById('toggle-audio-btn').addEventListener('click', toggleMusic);
+
+        /* ---------------------------------------------------------------------
+           D. EFEK KELOPAK BUNGA JATUH DI SAMPUL PEMBUKA (#cover-petals-canvas)
+           --------------------------------------------------------------------- */
+        (function initCoverPetals() {
+            const canvas = document.getElementById('cover-petals-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let cw = 0, ch = 0;
+
+            function resizeCover() {
+                cw = canvas.width = window.innerWidth;
+                ch = canvas.height = window.innerHeight;
+            }
+            resizeCover();
+            window.addEventListener('resize', resizeCover);
+
+            const colors = ['#f4b8c8', '#f9d5e0', '#fdfaf3', '#f6e29c', '#e69ab0'];
+            const petals = Array.from({ length: 42 }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: 4 + Math.random() * 6,
+                vy: 0.7 + Math.random() * 1.3,
+                vx: (Math.random() - 0.5) * 0.8,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.04,
+                sway: Math.random() * 6,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            function drawCoverPetals() {
+                const gate = document.getElementById('cover-gate');
+                if (gate && gate.classList.contains('gate-opened')) return;
+
+                ctx.clearRect(0, 0, cw, ch);
+                for (let i = 0; i < petals.length; i++) {
+                    const p = petals[i];
+                    p.y += p.vy;
+                    p.x += p.vx + Math.sin(p.y * 0.015 + p.sway) * 0.55;
+                    p.rot += p.vrot;
+
+                    if (p.y > ch + 15) {
+                        p.y = -15;
+                        p.x = Math.random() * cw;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = 0.82;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                requestAnimationFrame(drawCoverPetals);
+            }
+            requestAnimationFrame(drawCoverPetals);
+        })();
+
+        /* ---------------------------------------------------------------------
+           E. INTERAKSI TOMBOL BUKA UNDANGAN & MODE TAMAN BUNGA 3D PENUH
+           --------------------------------------------------------------------- */
+        let isGardenMode = false;
+
+        function handleOpenInvitation() {
+            const gate = document.getElementById('cover-gate');
+            const controls = document.getElementById('floating-controls');
+            if (gate) gate.classList.add('gate-opened');
+            if (controls) controls.classList.remove('hidden');
+            try { startMusic(); } catch (e) {}
+            try { spawnPetalBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 36); } catch (e) {}
+        }
+
+        const openBtnEl = document.getElementById('open-invitation-btn');
+        if (openBtnEl) {
+            openBtnEl.addEventListener('click', handleOpenInvitation);
+            openBtnEl.addEventListener('touchend', function (e) {
+                e.preventDefault();
+                handleOpenInvitation();
+            }, { passive: false });
+        }
+
+        document.getElementById('toggle-garden-btn').addEventListener('click', () => {
+            isGardenMode = !isGardenMode;
+            document.body.classList.toggle('garden-view-mode', isGardenMode);
+            const icon = document.getElementById('garden-icon');
+            const label = document.getElementById('garden-label');
+            if (isGardenMode) {
+                if (icon) icon.textContent = '📜';
+                if (label) label.textContent = 'Tampilkan Undangan';
+                showToast('Mode Taman 3D Aktif • Menyaksikan pengantin berjalan');
+            } else {
+                if (icon) icon.textContent = '🌺';
+                if (label) label.textContent = 'Mode Taman 3D';
+            }
+        });
+
+        /* ---------------------------------------------------------------------
+           F. FORM RSVP WHATSAPP, PAPAN UCAPAN & GENERATOR TAUTAN TAMU
+           --------------------------------------------------------------------- */
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guest-name-input').value.trim();
+            const status = document.getElementById('attendance-select').value;
+            const wish = document.getElementById('wish-textarea').value.trim();
+            if (!name || !wish) return;
+
+            const list = document.getElementById('wishes-list');
+            const card = document.createElement('div');
+            card.className = 'wish-card';
+            card.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <strong style="color:var(--gold-light);font-size:0.9rem;">${escapeHtml(name)}</strong>
+                    <span style="font-size:0.68rem;color:#6ee7b7;background:rgba(16,185,129,0.15);padding:2px 8px;border-radius:999px;">${escapeHtml(status)}</span>
+                </div>
+                <p style="font-size:0.84rem;color:var(--ivory-muted);">${escapeHtml(wish)}</p>
+            `;
+            list.prepend(card);
+
+            const countEl = document.getElementById('wishes-count');
+            if (countEl) countEl.textContent = `${list.children.length} Ucapan`;
+
+            document.getElementById('wish-textarea').value = '';
+            showToast('Terima kasih! Doa restu Anda telah ditambahkan.');
+        });
+
+        document.getElementById('send-wa-btn').addEventListener('click', () => {
+            const name = document.getElementById('guest-name-input').value.trim() || 'Tamu Undangan';
+            const status = document.getElementById('attendance-select').value;
+            const wish = document.getElementById('wish-textarea').value.trim() || 'Barakallahu lakuma wa baraka alaikuma untuk Dila & Samsul.';
+            const message = `Assalamu'alaikum Wr. Wb.\n\nSaya *${name}* mengonfirmasi kehadiran pada Walimatul 'Ursy *Dila & Samsul*:\n• Status: *${status}*\n• Doa & Ucapan: "${wish}"\n\nWassalamu'alaikum Wr. Wb.`;
+            const waUrl = `https://wa.me/6281554042998?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // Generator Tautan Tamu Khusus
+        const shareInput = document.getElementById('share-guest-input');
+        const linkBox = document.getElementById('generated-link-box');
+        function refreshShareLink() {
+            const base = window.location.origin + window.location.pathname;
+            const val = shareInput.value.trim();
+            linkBox.value = val ? `${base}?to=${encodeURIComponent(val)}` : base;
+        }
+        refreshShareLink();
+        shareInput.addEventListener('input', refreshShareLink);
+
+        document.getElementById('copy-link-btn').addEventListener('click', () => {
+            refreshShareLink();
+            linkBox.select();
+            linkBox.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Tautan undangan berhasil disalin!');
+            } catch (err) {
+                showToast('Silakan salin tautan pada kotak di bawah.');
+            }
+        });
+
+        /* ---------------------------------------------------------------------
+           G. MESIN RENDER 3D PERSPEKTIF MANDIRI (HTML5 CANVAS 2D + Z-BUFFER)
+           --------------------------------------------------------------------- */
+        const canvas3d = document.getElementById('pesantren-3d-canvas');
+        const ctx3d = canvas3d.getContext('2d');
+        let W = 0, H = 0;
+
+        function resize3D() {
+            W = canvas3d.width = window.innerWidth;
+            H = canvas3d.height = window.innerHeight;
+        }
+        resize3D();
+        window.addEventListener('resize', resize3D);
+
+        // Kontrol Kamera Interaktif (Geser / Sentuh + Cubit Zoom Out/In)
+        let camYaw = 0;
+        let camPitch = 0.04;
+        let targetYaw = 0;
+        let targetPitch = 0.04;
+        let camZoom = 1.0;
+        let targetZoom = 1.0;
+        let isDragging = false;
+        let lastX = 0, lastY = 0;
+        let pinchStartDist = 0;
+        let pinchStartZoom = 1.0;
+
+        function startDrag(x, y) {
+            isDragging = true;
+            lastX = x;
+            lastY = y;
+            spawnPetalBurst(x, y, 14);
+        }
+
+        function moveDrag(x, y) {
+            if (!isDragging) return;
+            const dx = x - lastX;
+            const dy = y - lastY;
+            lastX = x;
+            lastY = y;
+            targetYaw = Math.max(-0.78, Math.min(0.78, targetYaw + dx * 0.0034));
+            targetPitch = Math.max(-0.22, Math.min(0.32, targetPitch + dy * 0.0025));
+        }
+
+        canvas3d.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' || !e.pointerType) {
+                startDrag(e.clientX, e.clientY);
+            }
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse' || !e.pointerType) {
+                moveDrag(e.clientX, e.clientY);
+            }
+        });
+        window.addEventListener('pointerup', () => { isDragging = false; });
+
+        canvas3d.addEventListener('wheel', (e) => {
+            if (!document.body.classList.contains('garden-view-mode')) return;
+            e.preventDefault();
+            targetZoom = Math.max(0.55, Math.min(1.55, targetZoom - e.deltaY * 0.001));
+        }, { passive: false });
+
+        function getTouchDist(t1, t2) {
+            const dx = t1.clientX - t2.clientX;
+            const dy = t1.clientY - t2.clientY;
+            return Math.hypot(dx, dy);
+        }
+
+        canvas3d.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+                isDragging = false;
+                pinchStartDist = Math.max(20, getTouchDist(e.touches[0], e.touches[1]));
+                pinchStartZoom = targetZoom;
+            } else if (e.touches.length === 1) {
+                const tx = e.touches[0].clientX;
+                const ty = e.touches[0].clientY;
+                if (isClickOnPondNeon(tx, ty)) {
+                    triggerPondFishAndLoveBurst(performance.now());
+                }
+                startDrag(tx, ty);
+            }
+        }, { passive: true });
+
+        canvas3d.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2) {
+                e.preventDefault();
+                const dist = getTouchDist(e.touches[0], e.touches[1]);
+                const ratio = dist / Math.max(20, pinchStartDist);
+                targetZoom = Math.max(0.55, Math.min(1.55, pinchStartZoom * ratio));
+            } else if (isDragging && e.touches.length === 1) {
+                e.preventDefault();
+                moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: false });
+
+        canvas3d.addEventListener('touchend', (e) => {
+            if (e.touches.length < 2) pinchStartDist = 0;
+            if (e.touches.length === 0) isDragging = false;
+        });
+
+        // Proyeksi 3D ke 2D Perspektif (mendukung Zoom Out / Zoom In)
+        function project3D(x, y, z) {
+            const cosY = Math.cos(camYaw);
+            const sinY = Math.sin(camYaw);
+            const rx = x * cosY - (z - 6) * sinY;
+            const rz = x * sinY + (z - 6) * cosY + 6;
+
+            const cosP = Math.cos(camPitch);
+            const sinP = Math.sin(camPitch);
+            const ry = (y - 1.6) * cosP - rz * sinP + 1.6;
+            const fz = (y - 1.6) * sinP + rz * cosP;
+
+            if (fz <= 0.35) return null;
+            const fov = Math.min(W, H) * 0.88 * camZoom;
+            const scale = fov / fz;
+            return {
+                sx: W * 0.5 + rx * scale,
+                sy: H * 0.56 - (ry - 1.45) * scale,
+                scale: scale,
+                z: fz
+            };
+        }
+
+        // Partikel Kelopak Bunga 3D & Semburan Interaktif
+        const flowerPalette = ['#f4b8c8', '#d97c96', '#fdfaf3', '#f6e29c', '#f8d0dc'];
+        const fallingPetals3D = Array.from({ length: 85 }, () => ({
+            x: (Math.random() - 0.5) * 9.5,
+            y: Math.random() * 5.2,
+            z: 1.5 + Math.random() * 17,
+            vy: 0.012 + Math.random() * 0.015,
+            phase: Math.random() * Math.PI * 2,
+            size: 0.045 + Math.random() * 0.04,
+            color: flowerPalette[Math.floor(Math.random() * flowerPalette.length)]
+        }));
+
+        const burstPetals = [];
+        let pondNeonHitbox = { x: 0, y: 0, w: 0, h: 0 };
+        let fishShowUntil = 0;
+        const loveBubbles = [];
+        const scatteredFlowers = [];
+
+        function drawHeartShape(ctx, cx, cy, size, fillStyle, alpha) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+            ctx.fillStyle = fillStyle;
+            ctx.beginPath();
+            const s = size * 0.55;
+            ctx.moveTo(0, s * 0.5);
+            ctx.bezierCurveTo(-s * 1.1, -s * 0.4, -s * 0.55, -s * 1.35, 0, -s * 0.55);
+            ctx.bezierCurveTo(s * 0.55, -s * 1.35, s * 1.1, -s * 0.4, 0, s * 0.5);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawMiniFlower(ctx, cx, cy, rad, color, rot, alpha) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rot);
+            ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+            for (let p = 0; p < 5; p++) {
+                const a = (p / 5) * Math.PI * 2;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.ellipse(Math.cos(a) * rad * 0.65, Math.sin(a) * rad * 0.65, rad * 0.62, rad * 0.38, a, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.fillStyle = '#f6e29c';
+            ctx.beginPath();
+            ctx.arc(0, 0, rad * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function triggerPondFishAndLoveBurst(nowMs) {
+            fishShowUntil = nowMs + 8500;
+            const originX = pondNeonHitbox.x || (W * 0.5);
+            const originY = pondNeonHitbox.y || (H * 0.72);
+            for (let b = 0; b < 14; b++) {
+                loveBubbles.push({
+                    x: originX + (Math.random() - 0.5) * 80,
+                    y: originY - 6 + (Math.random() - 0.5) * 16,
+                    vx: (Math.random() - 0.5) * 0.9,
+                    vy: -(1.2 + Math.random() * 1.3),
+                    size: 11 + Math.random() * 8,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    life: 1,
+                    burstAt: 0.32 + Math.random() * 0.36,
+                    exploded: false,
+                    color: (b % 2 === 0) ? '#ff8fb1' : '#f4b8c8'
+                });
+            }
+            showToast('🐟💕 Sepasang ikan berputar & menyemburkan gelembung cinta berbunga!');
+        }
+
+        function isClickOnPondNeon(sx, sy) {
+            if (!pondNeonHitbox.w || !pondNeonHitbox.h) return false;
+            return (
+                Math.abs(sx - pondNeonHitbox.x) <= pondNeonHitbox.w * 0.65 &&
+                Math.abs(sy - pondNeonHitbox.y) <= pondNeonHitbox.h * 0.75
+            );
+        }
+
+        canvas3d.addEventListener('click', (e) => {
+            if (isClickOnPondNeon(e.clientX, e.clientY)) {
+                triggerPondFishAndLoveBurst(performance.now());
+            }
+        });
+
+        function spawnPetalBurst(sx, sy, count) {
+            for (let i = 0; i < count; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 1.5 + Math.random() * 4.2;
+                burstPetals.push({
+                    x: sx,
+                    y: sy,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 1.5,
+                    r: 4 + Math.random() * 5,
+                    rot: Math.random() * Math.PI * 2,
+                    vrot: (Math.random() - 0.5) * 0.15,
+                    alpha: 1,
+                    color: flowerPalette[Math.floor(Math.random() * flowerPalette.length)]
+                });
+            }
+        }
+
+        // Daftar Bunga 3D yang Melilit Pilar, Jaring-Jaring Kanopi Atas & Taman Sepanjang Lorong Pesantren
+        const pillarZs = [3.5, 7.2, 10.9, 14.6, 18.3];
+        const vineFlowers = [];
+        pillarZs.forEach((pz, pIdx) => {
+            [-2.55, 2.55].forEach((px) => {
+                for (let step = 0; step < 14; step++) {
+                    const t = step / 14;
+                    const angle = t * Math.PI * 3.2 + (px > 0 ? 0 : Math.PI);
+                    vineFlowers.push({
+                        x: px + Math.cos(angle) * 0.28,
+                        y: 0.25 + t * 3.1,
+                        z: pz + Math.sin(angle) * 0.28,
+                        r: (step % 3 === 0) ? 0.11 : 0.075,
+                        color: flowerPalette[step % flowerPalette.length],
+                        isLeaf: step % 4 === 1
+                    });
+                }
+                for (let b = 0; b < 11; b++) {
+                    vineFlowers.push({
+                        x: px + (Math.random() - 0.5) * 1.15,
+                        y: 0.08 + Math.random() * 0.36,
+                        z: pz + (Math.random() - 0.5) * 1.5,
+                        r: 0.08 + Math.random() * 0.06,
+                        color: flowerPalette[b % flowerPalette.length],
+                        isLeaf: b % 3 === 0
+                    });
+                }
+
+                const roadEdgeX = (px > 0) ? 1.22 : -1.22;
+                for (let rStep = -3; rStep <= 3; rStep++) {
+                    const rz = pz + rStep * 0.52;
+                    vineFlowers.push({
+                        x: roadEdgeX + ((rStep + pIdx) % 2 === 0 ? 0.06 : -0.04),
+                        y: 0.06 + (Math.abs(rStep) % 2) * 0.07,
+                        z: rz,
+                        r: 0.085,
+                        color: flowerPalette[(Math.abs(rStep) + pIdx) % flowerPalette.length],
+                        isLeaf: (Math.abs(rStep) + pIdx) % 3 === 1
+                    });
+                }
+            });
+
+            for (let a = 0; a <= 16; a++) {
+                const u = a / 16;
+                const ax = -2.55 + u * 5.1;
+                const ay = 3.35 + Math.sin(u * Math.PI) * 0.85;
+                vineFlowers.push({
+                    x: ax,
+                    y: ay,
+                    z: pz,
+                    r: (a % 3 === 0) ? 0.105 : 0.072,
+                    color: flowerPalette[(a + pIdx) % flowerPalette.length],
+                    isLeaf: a % 2 === 1
+                });
+            }
+
+            if (pIdx < pillarZs.length - 1) {
+                const nextPz = pillarZs[pIdx + 1];
+                for (let gz = 1; gz <= 4; gz++) {
+                    const fz = pz + (nextPz - pz) * (gz / 5);
+                    for (let gxStep = 0; gxStep <= 8; gxStep++) {
+                        const u = gxStep / 8;
+                        const gx = -2.45 + u * 4.9;
+                        const gy = 3.35 + Math.sin(u * Math.PI) * 0.85;
+                        vineFlowers.push({
+                            x: gx + Math.sin(gz + gxStep) * 0.08,
+                            y: gy - ((gxStep + gz) % 3 === 0 ? 0.14 : 0),
+                            z: fz,
+                            r: ((gxStep + gz) % 4 === 0) ? 0.095 : 0.065,
+                            color: flowerPalette[(gxStep + gz + pIdx) % flowerPalette.length],
+                            isLeaf: (gxStep + gz) % 2 === 0
+                        });
+                    }
+                }
+            }
+        });
+
+        // Dekorasi Bunga di Sekitar Kubah Ujung Lorong (z = 24)
+        const domeFlowers = [];
+        for (let df = 0; df <= 24; df++) {
+            const ang = Math.PI - (df / 24) * Math.PI;
+            domeFlowers.push({
+                x: Math.cos(ang) * 2.38,
+                y: 1.8 + Math.sin(ang) * 2.38,
+                z: 23.85,
+                r: (df % 3 === 0) ? 0.14 : 0.095,
+                color: flowerPalette[df % flowerPalette.length],
+                isLeaf: df % 4 === 2
+            });
+        }
+        for (let db = -6; db <= 6; db++) {
+            domeFlowers.push({
+                x: db * 0.36,
+                y: 1.78 + (Math.abs(db) % 2) * 0.12,
+                z: 23.7,
+                r: 0.11,
+                color: flowerPalette[(db + 12) % flowerPalette.length],
+                isLeaf: Math.abs(db) % 3 === 0
+            });
+        }
+
+        // Batu Penuh Bunga di Bagian Depan Jalan (z = 2.1 .. 4.6)
+        const frontFlowerRocks = [
+            { x: -1.75, y: 0.14, z: 2.35, rx: 0.42, ry: 0.22 },
+            { x: -1.38, y: 0.10, z: 3.10, rx: 0.32, ry: 0.17 },
+            { x: -1.95, y: 0.16, z: 3.85, rx: 0.38, ry: 0.20 },
+            { x:  1.75, y: 0.14, z: 2.35, rx: 0.42, ry: 0.22 },
+            { x:  1.38, y: 0.10, z: 3.10, rx: 0.32, ry: 0.17 },
+            { x:  1.95, y: 0.16, z: 3.85, rx: 0.38, ry: 0.20 }
+        ];
+        const rockTopFlowers = [];
+        frontFlowerRocks.forEach((rk, rIdx) => {
+            for (let k = 0; k < 10; k++) {
+                const a = (k / 10) * Math.PI * 2;
+                const radFactor = 0.2 + (k % 3) * 0.25;
+                rockTopFlowers.push({
+                    x: rk.x + Math.cos(a) * rk.rx * radFactor,
+                    y: rk.y + rk.ry * (0.75 + 0.25 * Math.cos(k)),
+                    z: rk.z + Math.sin(a) * rk.rx * radFactor * 0.6,
+                    r: (k % 2 === 0) ? 0.085 : 0.062,
+                    color: flowerPalette[(k + rIdx) % flowerPalette.length],
+                    isLeaf: k % 4 === 3
+                });
+            }
+        });
+
+        // Lampu Kelap-Kelip (Fairy Lights) di Sisi Kanan & Kiri Lorong
+        const fairyLights = [];
+        for (let lz = 2.4; lz <= 20.5; lz += 0.95) {
+            [-2.25, 2.25].forEach((lxBase, sideIdx) => {
+                const waveY = 2.55 + Math.sin(lz * 0.85 + sideIdx) * 0.45;
+                fairyLights.push({
+                    x: lxBase,
+                    y: waveY,
+                    z: lz,
+                    phase: lz * 1.3 + sideIdx * 2.1,
+                    warm: Math.round(lz * 10) % 3 !== 0
+                });
+            });
+        }
+
+        // Posisi & Arah Sepasang Pengantin Berjalan Maju, Berbelok Memutar, lalu Berjalan ke Belakang
+        let coupleX = 0;
+        let coupleZ = 14.5;
+        let coupleState = 'forward';
+        let turnAngle = 0;
+
+        function renderScene(timeMs) {
+            const t = timeMs * 0.001;
+
+            if (!isDragging) {
+                targetYaw = Math.sin(t * 0.25) * 0.055;
+            }
+            camYaw += (targetYaw - camYaw) * 0.06;
+            camPitch += (targetPitch - camPitch) * 0.06;
+            camZoom += (targetZoom - camZoom) * 0.08;
+
+            // 1. Langit Senja / Malam Syawal Zamrud & Cahaya Bulan Emas
+            const skyGrad = ctx3d.createLinearGradient(0, 0, 0, H);
+            skyGrad.addColorStop(0, '#04120d');
+            skyGrad.addColorStop(0.48, '#0c2b20');
+            skyGrad.addColorStop(0.75, '#133d2e');
+            skyGrad.addColorStop(1, '#061711');
+            ctx3d.fillStyle = skyGrad;
+            ctx3d.fillRect(0, 0, W, H);
+
+            for (let s = 0; s < 32; s++) {
+                const sx = ((s * 197.3) % 1) * W;
+                const sy = ((s * 89.7) % 0.45) * H;
+                const twinkle = 0.25 + 0.55 * Math.sin(t * 1.8 + s);
+                ctx3d.fillStyle = `rgba(246, 226, 156, ${twinkle})`;
+                ctx3d.beginPath();
+                ctx3d.arc(sx, sy, (s % 3 === 0) ? 1.6 : 1.0, 0, Math.PI * 2);
+                ctx3d.fill();
+            }
+
+            // Siluet Kubah Masjid Pesantren di Ujung Lorong (z = 24) + Tulisan Melekat & Mengikuti Ukuran Kubah
+            const domeBase = project3D(0, 1.8, 24);
+            const domeTop = project3D(0, 4.1, 24);
+            if (domeBase) {
+                const ds = domeBase.scale;
+                const domeRadius = 2.3 * ds;
+                const domeTiltX = domeTop ? (domeTop.sx - domeBase.sx) * 0.35 : 0;
+
+                ctx3d.save();
+                ctx3d.fillStyle = 'rgba(212, 175, 55, 0.14)';
+                ctx3d.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+                ctx3d.lineWidth = Math.max(1, 0.025 * ds);
+                ctx3d.beginPath();
+                ctx3d.arc(domeBase.sx, domeBase.sy, domeRadius, Math.PI, 0);
+                ctx3d.fill();
+                ctx3d.stroke();
+
+                // Bulan Sabit Puncak Kubah
+                ctx3d.fillStyle = '#f6e29c';
+                ctx3d.beginPath();
+                ctx3d.arc(domeBase.sx + domeTiltX, domeBase.sy - 2.65 * ds, Math.max(2, 0.22 * ds), 0, Math.PI * 2);
+                ctx3d.fill();
+
+                // Tulisan "happy wedding Dila & samsul" melekat & mengikuti skala kubahnya
+                const pulse = 0.85 + 0.15 * Math.sin(t * 3.5);
+                const domeScaleFactor = domeRadius / 115; // Skala relatif terhadap ukuran kubah
+                const neonCenterX = domeBase.sx + domeTiltX * 0.5;
+                const neonCenterY = domeBase.sy - domeRadius * 0.42;
+
+                ctx3d.translate(neonCenterX, neonCenterY);
+                ctx3d.scale(domeScaleFactor, domeScaleFactor);
+                ctx3d.textAlign = 'center';
+                ctx3d.textBaseline = 'middle';
+
+                ctx3d.font = `italic 700 16px "Cormorant Garamond", Georgia, serif`;
+                ctx3d.shadowColor = `rgba(255, 130, 185, ${0.95 * pulse})`;
+                ctx3d.shadowBlur = 12;
+                ctx3d.fillStyle = '#fff0f6';
+                ctx3d.fillText('happy wedding', 0, -10);
+
+                ctx3d.font = `700 14px "Cinzel Decorative", Georgia, serif`;
+                ctx3d.shadowColor = `rgba(255, 215, 110, ${0.95 * pulse})`;
+                ctx3d.shadowBlur = 12;
+                ctx3d.fillStyle = '#fff9db';
+                ctx3d.fillText('Dila & samsul', 0, 10);
+                ctx3d.restore();
+            }
+
+            // 2. Lantai Serambi Marmer & Karpet Taman Bunga (Z-Buffer Render List)
+            const drawQueue = [];
+
+            const flNearL = project3D(-3.4, 0, 1.2);
+            const flNearR = project3D(3.4, 0, 1.2);
+            const flFarR = project3D(3.4, 0, 22.5);
+            const flFarL = project3D(-3.4, 0, 22.5);
+            if (flNearL && flNearR && flFarR && flFarL) {
+                const floorGrad = ctx3d.createLinearGradient(0, flFarL.sy, 0, flNearL.sy);
+                floorGrad.addColorStop(0, '#071b14');
+                floorGrad.addColorStop(1, '#103528');
+                ctx3d.fillStyle = floorGrad;
+                ctx3d.beginPath();
+                ctx3d.moveTo(flNearL.sx, flNearL.sy);
+                ctx3d.lineTo(flNearR.sx, flNearR.sy);
+                ctx3d.lineTo(flFarR.sx, flFarR.sy);
+                ctx3d.lineTo(flFarL.sx, flFarL.sy);
+                ctx3d.closePath();
+                ctx3d.fill();
+
+                const pathNL = project3D(-1.15, 0.01, 1.2);
+                const pathNR = project3D(1.15, 0.01, 1.2);
+                const pathFR = project3D(1.15, 0.01, 22.5);
+                const pathFL = project3D(-1.15, 0.01, 22.5);
+                if (pathNL && pathNR && pathFR && pathFL) {
+                    ctx3d.fillStyle = 'rgba(212, 175, 55, 0.12)';
+                    ctx3d.beginPath();
+                    ctx3d.moveTo(pathNL.sx, pathNL.sy);
+                    ctx3d.lineTo(pathNR.sx, pathNR.sy);
+                    ctx3d.lineTo(pathFR.sx, pathFR.sy);
+                    ctx3d.lineTo(pathFL.sx, pathFL.sy);
+                    ctx3d.closePath();
+                    ctx3d.fill();
+                }
+            }
+
+            // 3. Pilar Serambi Pesantren, Lengkungan Mihrab & Lentera Gantung
+            pillarZs.forEach((pz, idx) => {
+                drawQueue.push({
+                    z: pz,
+                    draw: () => {
+                        const pLBot = project3D(-2.55, 0, pz);
+                        const pLTop = project3D(-2.55, 3.35, pz);
+                        const pRBot = project3D(2.55, 0, pz);
+                        const pRTop = project3D(2.55, 3.35, pz);
+                        const archMid = project3D(0, 4.35, pz);
+
+                        if (!pLBot || !pLTop || !pRBot || !pRTop || !archMid) return;
+                        const s = pLBot.scale;
+                        const colW = Math.max(4, 0.28 * s);
+
+                        [pLBot, pRBot].forEach((pb, sideIdx) => {
+                            const pt = sideIdx === 0 ? pLTop : pRTop;
+                            const colGrad = ctx3d.createLinearGradient(pb.sx - colW, 0, pb.sx + colW, 0);
+                            colGrad.addColorStop(0, '#0a241b');
+                            colGrad.addColorStop(0.5, '#194d3b');
+                            colGrad.addColorStop(1, '#081c15');
+                            ctx3d.fillStyle = colGrad;
+                            ctx3d.fillRect(pb.sx - colW * 0.5, pt.sy, colW, pb.sy - pt.sy);
+
+                            ctx3d.strokeStyle = 'rgba(212, 175, 55, 0.48)';
+                            ctx3d.lineWidth = Math.max(1, 0.02 * s);
+                            ctx3d.strokeRect(pb.sx - colW * 0.5, pt.sy, colW, pb.sy - pt.sy);
+                        });
+
+                        ctx3d.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+                        ctx3d.lineWidth = Math.max(1.5, 0.08 * s);
+                        ctx3d.beginPath();
+                        ctx3d.moveTo(pLTop.sx, pLTop.sy);
+                        ctx3d.quadraticCurveTo(archMid.sx, archMid.sy - 0.35 * s, pRTop.sx, pRTop.sy);
+                        ctx3d.stroke();
+
+                        if (idx < pillarZs.length - 1) {
+                            const nextPz = pillarZs[idx + 1];
+                            ctx3d.strokeStyle = 'rgba(45, 138, 102, 0.45)';
+                            ctx3d.lineWidth = Math.max(1, 0.022 * s);
+                            for (let r = 0; r <= 8; r++) {
+                                const u = r / 8;
+                                const rx = -2.55 + u * 5.1;
+                                const ry = 3.35 + Math.sin(u * Math.PI) * 0.85;
+                                const p1 = project3D(rx, ry, pz);
+                                const p2 = project3D(rx, ry, nextPz);
+                                if (p1 && p2) {
+                                    ctx3d.beginPath();
+                                    ctx3d.moveTo(p1.sx, p1.sy);
+                                    ctx3d.lineTo(p2.sx, p2.sy);
+                                    ctx3d.stroke();
+                                }
+                            }
+                            for (let c = 1; c <= 4; c++) {
+                                const cz = pz + (nextPz - pz) * (c / 5);
+                                const cL = project3D(-2.55, 3.35, cz);
+                                const cR = project3D(2.55, 3.35, cz);
+                                const cM = project3D(0, 4.35, cz);
+                                if (cL && cR && cM) {
+                                    ctx3d.beginPath();
+                                    ctx3d.moveTo(cL.sx, cL.sy);
+                                    ctx3d.quadraticCurveTo(cM.sx, cM.sy - 0.35 * cL.scale, cR.sx, cR.sy);
+                                    ctx3d.stroke();
+                                }
+                            }
+                        }
+
+                        const swayX = Math.sin(t * 1.6 + idx) * 0.08 * s;
+                        const lx = archMid.sx + swayX;
+                        const ly = archMid.sy + 0.38 * s;
+                        const lr = Math.max(3, 0.14 * s);
+
+                        ctx3d.strokeStyle = 'rgba(212, 175, 55, 0.6)';
+                        ctx3d.lineWidth = 1;
+                        ctx3d.beginPath();
+                        ctx3d.moveTo(archMid.sx, archMid.sy - 0.1 * s);
+                        ctx3d.lineTo(lx, ly);
+                        ctx3d.stroke();
+
+                        const glow = ctx3d.createRadialGradient(lx, ly, 0, lx, ly, lr * 3.8);
+                        glow.addColorStop(0, 'rgba(255, 232, 150, 0.85)');
+                        glow.addColorStop(0.4, 'rgba(212, 175, 55, 0.3)');
+                        glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
+                        ctx3d.fillStyle = glow;
+                        ctx3d.beginPath();
+                        ctx3d.arc(lx, ly, lr * 3.8, 0, Math.PI * 2);
+                        ctx3d.fill();
+
+                        ctx3d.fillStyle = '#fff5cc';
+                        ctx3d.beginPath();
+                        ctx3d.arc(lx, ly, lr * 0.65, 0, Math.PI * 2);
+                        ctx3d.fill();
+                    }
+                });
+            });
+
+            // 4. Bunga 3D pada Pilar & Semak Taman
+            for (let i = 0; i < vineFlowers.length; i++) {
+                const f = vineFlowers[i];
+                drawQueue.push({
+                    z: f.z,
+                    draw: () => {
+                        const p = project3D(f.x, f.y, f.z);
+                        if (!p) return;
+                        const rad = Math.max(2, f.r * p.scale);
+                        if (f.isLeaf) {
+                            ctx3d.fillStyle = '#1b5e46';
+                            ctx3d.beginPath();
+                            ctx3d.ellipse(p.sx, p.sy, rad * 1.3, rad * 0.65, 0.4, 0, Math.PI * 2);
+                            ctx3d.fill();
+                        } else {
+                            ctx3d.fillStyle = f.color;
+                            ctx3d.beginPath();
+                            ctx3d.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+                            ctx3d.fill();
+                            ctx3d.fillStyle = '#f6e29c';
+                            ctx3d.beginPath();
+                            ctx3d.arc(p.sx, p.sy, rad * 0.34, 0, Math.PI * 2);
+                            ctx3d.fill();
+                        }
+                    }
+                });
+            }
+
+            // Dekorasi Bunga di Kubah Ujung Lorong
+            for (let i = 0; i < domeFlowers.length; i++) {
+                const df = domeFlowers[i];
+                drawQueue.push({
+                    z: df.z,
+                    draw: () => {
+                        const p = project3D(df.x, df.y, df.z);
+                        if (!p) return;
+                        const rad = Math.max(2, df.r * p.scale);
+                        if (df.isLeaf) {
+                            ctx3d.fillStyle = '#1b5e46';
+                            ctx3d.beginPath();
+                            ctx3d.ellipse(p.sx, p.sy, rad * 1.3, rad * 0.65, 0.3, 0, Math.PI * 2);
+                            ctx3d.fill();
+                        } else {
+                            ctx3d.fillStyle = df.color;
+                            ctx3d.beginPath();
+                            ctx3d.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+                            ctx3d.fill();
+                            ctx3d.fillStyle = '#f6e29c';
+                            ctx3d.beginPath();
+                            ctx3d.arc(p.sx, p.sy, rad * 0.34, 0, Math.PI * 2);
+                            ctx3d.fill();
+                        }
+                    }
+                });
+            }
+
+            // Lampu Kelap-Kelip di Sisi Kanan & Kiri Lorong
+            for (let i = 0; i < fairyLights.length; i++) {
+                const fl = fairyLights[i];
+                drawQueue.push({
+                    z: fl.z,
+                    draw: () => {
+                        const p = project3D(fl.x, fl.y, fl.z);
+                        if (!p) return;
+                        const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 4.2 + fl.phase));
+                        const lr = Math.max(2.2, 0.075 * p.scale);
+                        const glowR = lr * (2.6 + twinkle * 1.4);
+
+                        const g = ctx3d.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, glowR);
+                        if (fl.warm) {
+                            g.addColorStop(0, `rgba(255, 240, 175, ${0.9 * twinkle})`);
+                            g.addColorStop(0.5, `rgba(246, 200, 95, ${0.35 * twinkle})`);
+                            g.addColorStop(1, 'rgba(212, 175, 55, 0)');
+                        } else {
+                            g.addColorStop(0, `rgba(255, 215, 230, ${0.85 * twinkle})`);
+                            g.addColorStop(0.5, `rgba(244, 184, 200, ${0.32 * twinkle})`);
+                            g.addColorStop(1, 'rgba(244, 184, 200, 0)');
+                        }
+                        ctx3d.fillStyle = g;
+                        ctx3d.beginPath();
+                        ctx3d.arc(p.sx, p.sy, glowR, 0, Math.PI * 2);
+                        ctx3d.fill();
+
+                        ctx3d.fillStyle = fl.warm ? '#fff9db' : '#ffeef4';
+                        ctx3d.globalAlpha = 0.45 + 0.55 * twinkle;
+                        ctx3d.beginPath();
+                        ctx3d.arc(p.sx, p.sy, lr * 0.55, 0, Math.PI * 2);
+                        ctx3d.fill();
+                        ctx3d.globalAlpha = 1;
+                    }
+                });
+            }
+
+            // 5. Sosok 3D Sepasang Pengantin Muslim & Muslimah Berjalan Maju, Berbelok Memutar, lalu Berjalan ke Belakang
+            if (coupleState === 'forward') {
+                coupleZ -= 0.013;
+                coupleX += (0 - coupleX) * 0.06;
+                turnAngle = 0;
+                if (coupleZ <= 4.6) {
+                    coupleZ = 4.6;
+                    coupleState = 'turning_front';
+                }
+            } else if (coupleState === 'turning_front') {
+                turnAngle += 0.022;
+                coupleX = Math.sin(turnAngle) * 0.42;
+                coupleZ = 4.6 - Math.sin(turnAngle * 0.5) * 0.35;
+                if (turnAngle >= Math.PI) {
+                    turnAngle = Math.PI;
+                    coupleState = 'backward';
+                }
+            } else if (coupleState === 'backward') {
+                coupleZ += 0.013;
+                coupleX += (0 - coupleX) * 0.06;
+                turnAngle = Math.PI;
+                if (coupleZ >= 16.2) {
+                    coupleZ = 16.2;
+                    coupleState = 'turning_back';
+                }
+            } else if (coupleState === 'turning_back') {
+                turnAngle += 0.022;
+                coupleX = Math.sin(turnAngle) * 0.42;
+                if (turnAngle >= Math.PI * 2) {
+                    turnAngle = 0;
+                    coupleX = 0;
+                    coupleState = 'forward';
+                }
+            }
+
+            drawQueue.push({
+                z: coupleZ,
+                draw: () => {
+                    const stepCycle = Math.sin(t * 4.5);
+                    const bobY = Math.abs(stepCycle) * 0.035;
+                    const base = project3D(coupleX, bobY, coupleZ);
+                    if (!base) return;
+                    const s = base.scale;
+                    const cx = base.sx;
+                    const cy = base.sy;
+
+                    const facingCos = Math.cos(turnAngle);
+                    const facingBack = facingCos < 0;
+                    const lateralScale = Math.abs(facingCos) < 0.22 ? (facingCos >= 0 ? 0.22 : -0.22) : facingCos;
+
+                    ctx3d.fillStyle = 'rgba(0, 0, 0, 0.36)';
+                    ctx3d.beginPath();
+                    ctx3d.ellipse(cx, cy + 0.02 * s, 0.56 * s, 0.13 * s, 0, 0, Math.PI * 2);
+                    ctx3d.fill();
+
+                    const gx = cx + 0.22 * lateralScale * s;
+                    ctx3d.strokeStyle = '#e8e2d5';
+                    ctx3d.lineWidth = Math.max(2, 0.065 * s);
+                    ctx3d.beginPath();
+                    ctx3d.moveTo(gx - 0.05 * s, cy - 0.55 * s);
+                    ctx3d.lineTo(gx - 0.06 * s, cy - (0.04 + Math.max(0, stepCycle) * 0.06) * s);
+                    ctx3d.moveTo(gx + 0.05 * s, cy - 0.55 * s);
+                    ctx3d.lineTo(gx + 0.06 * s, cy - (0.04 + Math.max(0, -stepCycle) * 0.06) * s);
+                    ctx3d.stroke();
+
+                    const groomGrad = ctx3d.createLinearGradient(gx - 0.16 * s, cy - 1.22 * s, gx + 0.16 * s, cy - 0.45 * s);
+                    groomGrad.addColorStop(0, '#fdfaf3');
+                    groomGrad.addColorStop(1, '#dfd4be');
+                    ctx3d.fillStyle = groomGrad;
+                    ctx3d.beginPath();
+                    ctx3d.roundRect(gx - 0.15 * s, cy - 1.22 * s, 0.30 * s, 0.72 * s, 0.08 * s);
+                    ctx3d.fill();
+
+                    ctx3d.fillStyle = '#d4af37';
+                    ctx3d.fillRect(gx - 0.15 * s, cy - 0.74 * s, 0.30 * s, 0.14 * s);
+
+                    ctx3d.fillStyle = facingBack ? '#1c1917' : '#f2ceb0';
+                    ctx3d.beginPath();
+                    ctx3d.arc(gx, cy - 1.35 * s, 0.11 * s, 0, Math.PI * 2);
+                    ctx3d.fill();
+
+                    ctx3d.fillStyle = '#111815';
+                    ctx3d.fillRect(gx - 0.11 * s, cy - 1.50 * s, 0.22 * s, 0.11 * s);
+                    ctx3d.fillStyle = '#d4af37';
+                    ctx3d.fillRect(gx - 0.11 * s, cy - 1.41 * s, 0.22 * s, 0.02 * s);
+
+                    const bx = cx - 0.22 * lateralScale * s;
+                    const brideGrad = ctx3d.createLinearGradient(bx - 0.24 * s, cy - 1.15 * s, bx + 0.24 * s, cy);
+                    brideGrad.addColorStop(0, '#ffffff');
+                    brideGrad.addColorStop(0.65, '#f9eef2');
+                    brideGrad.addColorStop(1, '#e8cfd8');
+                    ctx3d.fillStyle = brideGrad;
+                    ctx3d.beginPath();
+                    ctx3d.moveTo(bx - 0.11 * s, cy - 1.14 * s);
+                    ctx3d.lineTo(bx + 0.11 * s, cy - 1.14 * s);
+                    ctx3d.lineTo(bx + 0.26 * s, cy - 0.02 * s);
+                    ctx3d.lineTo(bx - 0.26 * s, cy - 0.02 * s);
+                    ctx3d.closePath();
+                    ctx3d.fill();
+
+                    ctx3d.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+                    ctx3d.lineWidth = Math.max(1, 0.018 * s);
+                    ctx3d.stroke();
+
+                    ctx3d.fillStyle = '#fdfaf3';
+                    ctx3d.beginPath();
+                    ctx3d.arc(bx, cy - 1.28 * s, 0.135 * s, 0, Math.PI * 2);
+                    ctx3d.fill();
+
+                    if (facingBack) {
+                        ctx3d.fillStyle = 'rgba(255, 250, 245, 0.92)';
+                        ctx3d.beginPath();
+                        ctx3d.moveTo(bx - 0.12 * s, cy - 1.28 * s);
+                        ctx3d.lineTo(bx + 0.12 * s, cy - 1.28 * s);
+                        ctx3d.lineTo(bx + 0.18 * s, cy - 0.58 * s);
+                        ctx3d.lineTo(bx - 0.18 * s, cy - 0.58 * s);
+                        ctx3d.closePath();
+                        ctx3d.fill();
+                        ctx3d.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+                        ctx3d.stroke();
+                    } else {
+                        ctx3d.fillStyle = '#f5d4b8';
+                        ctx3d.beginPath();
+                        ctx3d.arc(bx, cy - 1.28 * s, 0.088 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+
+                        ctx3d.fillStyle = '#d4af37';
+                        ctx3d.beginPath();
+                        ctx3d.arc(bx, cy - 1.41 * s, 0.04 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+                        ctx3d.fillStyle = '#f4b8c8';
+                        ctx3d.beginPath();
+                        ctx3d.arc(bx - 0.05 * s, cy - 1.39 * s, 0.028 * s, 0, Math.PI * 2);
+                        ctx3d.arc(bx + 0.05 * s, cy - 1.39 * s, 0.028 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+                    }
+
+                    ctx3d.strokeStyle = '#fdfaf3';
+                    ctx3d.lineWidth = Math.max(2, 0.045 * s);
+                    ctx3d.beginPath();
+                    ctx3d.moveTo(bx + 0.09 * lateralScale * s, cy - 1.02 * s);
+                    ctx3d.lineTo(cx, cy - 0.86 * s);
+                    ctx3d.lineTo(gx - 0.12 * lateralScale * s, cy - 1.02 * s);
+                    ctx3d.stroke();
+
+                    if (!facingBack) {
+                        ctx3d.fillStyle = '#d97c96';
+                        ctx3d.beginPath();
+                        ctx3d.arc(cx, cy - 0.86 * s, 0.065 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+                        ctx3d.fillStyle = '#fdfaf3';
+                        ctx3d.beginPath();
+                        ctx3d.arc(cx - 0.025 * s, cy - 0.88 * s, 0.035 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+                    }
+                }
+            });
+
+            // 6. Kelopak Bunga 3D Gugur di Udara
+            for (let i = 0; i < fallingPetals3D.length; i++) {
+                const fp = fallingPetals3D[i];
+                fp.y -= fp.vy;
+                fp.x += Math.sin(t * 1.4 + fp.phase) * 0.008;
+                if (fp.y < 0.05) {
+                    fp.y = 4.6 + Math.random();
+                    fp.x = (Math.random() - 0.5) * 9.5;
+                }
+                drawQueue.push({
+                    z: fp.z,
+                    draw: () => {
+                        const p = project3D(fp.x, fp.y, fp.z);
+                        if (!p) return;
+                        const r = Math.max(2, fp.size * p.scale);
+                        ctx3d.save();
+                        ctx3d.translate(p.sx, p.sy);
+                        ctx3d.rotate(t * 1.8 + fp.phase);
+                        ctx3d.fillStyle = fp.color;
+                        ctx3d.globalAlpha = 0.85;
+                        ctx3d.beginPath();
+                        ctx3d.ellipse(0, 0, r, r * 0.55, 0, 0, Math.PI * 2);
+                        ctx3d.fill();
+                        ctx3d.restore();
+                    }
+                });
+            }
+
+            // Batu Penuh Bunga di Depan Jalan
+            frontFlowerRocks.forEach((rk) => {
+                drawQueue.push({
+                    z: rk.z,
+                    draw: () => {
+                        const p = project3D(rk.x, rk.y, rk.z);
+                        if (!p) return;
+                        const rw = Math.max(8, rk.rx * p.scale);
+                        const rh = Math.max(5, rk.ry * p.scale);
+                        const stoneGrad = ctx3d.createLinearGradient(0, p.sy - rh, 0, p.sy + rh);
+                        stoneGrad.addColorStop(0, '#3a4a44');
+                        stoneGrad.addColorStop(1, '#182420');
+                        ctx3d.fillStyle = stoneGrad;
+                        ctx3d.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+                        ctx3d.lineWidth = 1;
+                        ctx3d.beginPath();
+                        ctx3d.ellipse(p.sx, p.sy, rw, rh, 0, 0, Math.PI * 2);
+                        ctx3d.fill();
+                        ctx3d.stroke();
+                    }
+                });
+            });
+
+            rockTopFlowers.forEach((rf) => {
+                drawQueue.push({
+                    z: rf.z,
+                    draw: () => {
+                        const p = project3D(rf.x, rf.y, rf.z);
+                        if (!p) return;
+                        const rad = Math.max(2, rf.r * p.scale);
+                        if (rf.isLeaf) {
+                            ctx3d.fillStyle = '#1b5e46';
+                            ctx3d.beginPath();
+                            ctx3d.ellipse(p.sx, p.sy, rad * 1.25, rad * 0.65, 0.35, 0, Math.PI * 2);
+                            ctx3d.fill();
+                        } else {
+                            ctx3d.fillStyle = rf.color;
+                            ctx3d.beginPath();
+                            ctx3d.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+                            ctx3d.fill();
+                            ctx3d.fillStyle = '#f6e29c';
+                            ctx3d.beginPath();
+                            ctx3d.arc(p.sx, p.sy, rad * 0.34, 0, Math.PI * 2);
+                            ctx3d.fill();
+                        }
+                    }
+                });
+            });
+
+            // Air Mengalir & Kubah Kolam di Bagian Depan Jalan dengan Tulisan (4rD Designer) Mengikuti Kubahnya
+            drawQueue.push({
+                z: 2.25,
+                draw: () => {
+                    const pPond = project3D(0, 0.015, 2.15);
+                    if (!pPond) return;
+                    const pw = Math.max(36, 1.38 * pPond.scale);
+                    const ph = Math.max(14, 0.36 * pPond.scale);
+
+                    ctx3d.save();
+                    for (let wIdx = 0; wIdx < 12; wIdx++) {
+                        const flowProg = ((t * 0.75 + wIdx / 12) % 1);
+                        const side = (wIdx % 2 === 0) ? -1 : 1;
+                        const wx = side * (1.85 - flowProg * 1.15);
+                        const wz = 2.65 - flowProg * 0.5;
+                        const wy = 0.04 * (1 - flowProg);
+                        const pStream = project3D(wx, wy, wz);
+                        if (pStream) {
+                            ctx3d.fillStyle = 'rgba(125, 235, 255, 0.52)';
+                            ctx3d.beginPath();
+                            ctx3d.ellipse(pStream.sx, pStream.sy, Math.max(4, 0.14 * pStream.scale), Math.max(1.5, 0.045 * pStream.scale), side * 0.25, 0, Math.PI * 2);
+                            ctx3d.fill();
+                        }
+                    }
+
+                    const waterGrad = ctx3d.createLinearGradient(pPond.sx - pw, pPond.sy - ph, pPond.sx + pw, pPond.sy + ph);
+                    waterGrad.addColorStop(0, 'rgba(16, 92, 112, 0.78)');
+                    waterGrad.addColorStop(0.5, 'rgba(34, 155, 180, 0.72)');
+                    waterGrad.addColorStop(1, 'rgba(12, 74, 92, 0.82)');
+                    ctx3d.fillStyle = waterGrad;
+                    ctx3d.strokeStyle = 'rgba(135, 240, 255, 0.75)';
+                    ctx3d.lineWidth = Math.max(1.5, 0.03 * pPond.scale);
+                    ctx3d.beginPath();
+                    ctx3d.ellipse(pPond.sx, pPond.sy, pw, ph, 0, 0, Math.PI * 2);
+                    ctx3d.fill();
+                    ctx3d.stroke();
+
+                    for (let rWave = 0; rWave < 3; rWave++) {
+                        const ripple = ((t * 0.6 + rWave * 0.33) % 1);
+                        ctx3d.strokeStyle = `rgba(210, 250, 255, ${(1 - ripple) * 0.42})`;
+                        ctx3d.lineWidth = Math.max(0.8, 0.012 * pPond.scale);
+                        ctx3d.beginPath();
+                        ctx3d.ellipse(pPond.sx, pPond.sy, pw * (0.25 + ripple * 0.65), ph * (0.25 + ripple * 0.65), 0, 0, Math.PI * 2);
+                        ctx3d.stroke();
+                    }
+
+                    // Tulisan "(4rD Designer)" melekat & mengikuti skala kubah kolamnya
+                    const neonPulse = 0.85 + 0.15 * Math.sin(t * 4);
+                    const pondScaleFactor = Math.max(0.45, Math.min(2.2, pw / 170));
+
+                    ctx3d.save();
+                    ctx3d.translate(pPond.sx, pPond.sy);
+                    ctx3d.scale(pondScaleFactor, pondScaleFactor * 0.85);
+                    ctx3d.font = `700 16px "Plus Jakarta Sans", sans-serif`;
+                    ctx3d.textAlign = 'center';
+                    ctx3d.textBaseline = 'middle';
+                    ctx3d.shadowColor = `rgba(56, 235, 255, ${0.95 * neonPulse})`;
+                    ctx3d.shadowBlur = 14;
+                    ctx3d.fillStyle = '#e6fcff';
+                    ctx3d.fillText('(4rD Designer)', 0, 0);
+                    ctx3d.restore();
+
+                    const textW = Math.max(40, 130 * pondScaleFactor);
+                    const textH = Math.max(16, 28 * pondScaleFactor);
+                    pondNeonHitbox = {
+                        x: pPond.sx,
+                        y: pPond.sy,
+                        w: textW,
+                        h: textH
+                    };
+                    ctx3d.restore();
+                }
+            });
+
+            drawQueue.sort((a, b) => b.z - a.z);
+            for (let i = 0; i < drawQueue.length; i++) {
+                drawQueue[i].draw();
+            }
+
+            // 6b. Sepasang Ikan Berputar Pelan + Gelembung Love yang Pecah Menjadi Bunga Bertaburan
+            const pPondFish = project3D(0, 0.02, 2.15);
+            if (pPondFish && timeMs < fishShowUntil) {
+                const orbitRadiusX = Math.max(38, 0.72 * pPondFish.scale);
+                const orbitRadiusY = Math.max(12, 0.18 * pPondFish.scale);
+                const slowAngle = t * 0.95;
+
+                for (let fIdx = 0; fIdx < 2; fIdx++) {
+                    const ang = slowAngle + fIdx * Math.PI;
+                    const fx = pPondFish.sx + Math.cos(ang) * orbitRadiusX;
+                    const fy = pPondFish.sy + Math.sin(ang) * orbitRadiusY;
+                    const tangentAngle = ang + Math.PI * 0.5;
+                    const tailWag = Math.sin(t * 7 + fIdx) * 0.35;
+                    const fScale = Math.max(0.7, Math.min(1.35, pPondFish.scale * 0.0045));
+
+                    ctx3d.save();
+                    ctx3d.translate(fx, fy);
+                    ctx3d.rotate(tangentAngle);
+                    ctx3d.scale(fScale, fScale);
+
+                    ctx3d.fillStyle = fIdx === 0 ? '#ff9ebb' : '#ffd166';
+                    ctx3d.beginPath();
+                    ctx3d.moveTo(-10, 0);
+                    ctx3d.lineTo(-20, -6 + tailWag * 10);
+                    ctx3d.lineTo(-20, 6 + tailWag * 10);
+                    ctx3d.closePath();
+                    ctx3d.fill();
+
+                    ctx3d.fillStyle = fIdx === 0 ? '#ff6b9d' : '#f6e29c';
+                    ctx3d.beginPath();
+                    ctx3d.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2);
+                    ctx3d.fill();
+
+                    ctx3d.fillStyle = '#071913';
+                    ctx3d.beginPath();
+                    ctx3d.arc(6, -1.5, 1.5, 0, Math.PI * 2);
+                    ctx3d.fill();
+                    ctx3d.restore();
+                }
+
+                if (Math.random() < 0.16) {
+                    loveBubbles.push({
+                        x: pPondFish.sx + (Math.random() - 0.5) * 65,
+                        y: pPondFish.sy - 6,
+                        vx: (Math.random() - 0.5) * 0.8,
+                        vy: -(1.25 + Math.random() * 1.15),
+                        size: 10 + Math.random() * 7,
+                        swayPhase: Math.random() * Math.PI * 2,
+                        life: 1,
+                        burstAt: 0.35 + Math.random() * 0.32,
+                        exploded: false,
+                        color: Math.random() < 0.5 ? '#ff8fb1' : '#f4b8c8'
+                    });
+                }
+            }
+
+            for (let i = loveBubbles.length - 1; i >= 0; i--) {
+                const b = loveBubbles[i];
+                b.x += b.vx + Math.sin(t * 3 + b.swayPhase) * 0.45;
+                b.y += b.vy;
+                b.life -= 0.011;
+
+                const progress = 1 - b.life;
+                if (!b.exploded && progress >= b.burstAt) {
+                    b.exploded = true;
+                    for (let fl = 0; fl < 7; fl++) {
+                        const a = (fl / 7) * Math.PI * 2 + Math.random() * 0.4;
+                        const spd = 1.2 + Math.random() * 2.4;
+                        scatteredFlowers.push({
+                            x: b.x,
+                            y: b.y,
+                            vx: Math.cos(a) * spd,
+                            vy: Math.sin(a) * spd - 0.8,
+                            rad: 6 + Math.random() * 5,
+                            rot: Math.random() * Math.PI * 2,
+                            vrot: (Math.random() - 0.5) * 0.09,
+                            alpha: 1,
+                            color: flowerPalette[Math.floor(Math.random() * flowerPalette.length)]
+                        });
+                    }
+                    loveBubbles.splice(i, 1);
+                    continue;
+                }
+
+                if (b.life <= 0) {
+                    loveBubbles.splice(i, 1);
+                    continue;
+                }
+
+                drawHeartShape(ctx3d, b.x, b.y, b.size, b.color, b.life);
+            }
+
+            for (let i = scatteredFlowers.length - 1; i >= 0; i--) {
+                const sf = scatteredFlowers[i];
+                sf.x += sf.vx;
+                sf.y += sf.vy;
+                sf.vx *= 0.96;
+                sf.vy += 0.045;
+                sf.rot += sf.vrot;
+                sf.alpha -= 0.011;
+
+                if (sf.alpha <= 0) {
+                    scatteredFlowers.splice(i, 1);
+                    continue;
+                }
+
+                drawMiniFlower(ctx3d, sf.x, sf.y, sf.rad, sf.color, sf.rot, sf.alpha);
+            }
+
+            // 7. Semburan Kelopak Bunga Interaktif Saat Layar Diklik/Diketuk
+            for (let i = burstPetals.length - 1; i >= 0; i--) {
+                const bp = burstPetals[i];
+                bp.x += bp.vx;
+                bp.y += bp.vy;
+                bp.vy += 0.09;
+                bp.rot += bp.vrot;
+                bp.alpha -= 0.016;
+                if (bp.alpha <= 0) {
+                    burstPetals.splice(i, 1);
+                    continue;
+                }
+                ctx3d.save();
+                ctx3d.translate(bp.x, bp.y);
+                ctx3d.rotate(bp.rot);
+                ctx3d.globalAlpha = bp.alpha;
+                ctx3d.fillStyle = bp.color;
+                ctx3d.beginPath();
+                ctx3d.ellipse(0, 0, bp.r, bp.r * 0.58, 0, 0, Math.PI * 2);
+                ctx3d.fill();
+                ctx3d.restore();
+            }
+
+            requestAnimationFrame(renderScene);
+        }
+
+        requestAnimationFrame(renderScene);
+    </script>
+</body>
+</html>
