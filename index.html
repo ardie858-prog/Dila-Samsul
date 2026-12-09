@@ -686,6 +686,87 @@
             display: flex;
         }
 
+
+        /* =====================================================================
+           6. MINI GAME RUNNING: PENGANTIN WANITA NAIK MOBIL DIKEJAR PENGANTIN PRIA
+           ===================================================================== */
+        #wedding-game-hud {
+            position: fixed;
+            inset: 0;
+            z-index: 55;
+            pointer-events: none;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 16px 26px;
+        }
+
+        body.wedding-game-active #wedding-game-hud {
+            display: flex;
+        }
+
+        body.wedding-game-active #main-content,
+        body.wedding-game-active #floating-controls,
+        body.wedding-game-active #garden-mode-banner {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        body.wedding-game-active #pesantren-3d-canvas {
+            pointer-events: auto !important;
+            touch-action: none !important;
+            cursor: pointer !important;
+        }
+
+        .game-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+            pointer-events: auto;
+        }
+
+        .game-stat-pill {
+            background: rgba(10, 34, 26, 0.92);
+            border: 1.5px solid rgba(212, 175, 55, 0.6);
+            color: var(--gold-light);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-bottom-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            pointer-events: auto;
+        }
+
+        #wedding-gameover-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            background: rgba(4, 15, 11, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #wedding-gameover-modal.show {
+            display: flex;
+        }
+
         .hidden { display: none !important; }
     </style>
 </head>
@@ -737,6 +818,59 @@
     <div id="garden-mode-banner">
         <span>👰🤵</span>
         <span>Sepasang pengantin berjalan di taman pesantren • Geser layar untuk melihat sekeliling</span>
+    </div>
+
+
+    <!-- HUD & Modal Game Running Pengantin -->
+    <div id="wedding-game-hud">
+        <div class="game-top-bar">
+            <div class="game-stat-pill">
+                <span>🚗👰</span>
+                <span>Skor: <strong id="game-score-val">0</strong></span>
+                <span style="opacity:0.5;">|</span>
+                <span>Rekor: <strong id="game-best-val">0</strong></span>
+            </div>
+            <button id="exit-wedding-game-btn" type="button" class="fab-btn" style="height:40px;padding:0 14px;">
+                <span>✖</span>
+                <span>Keluar Game</span>
+            </button>
+        </div>
+
+        <div style="text-align:center;pointer-events:none;">
+            <span style="background:rgba(10,34,26,0.82);border:1px solid rgba(244,184,200,0.45);color:var(--ivory-warm);padding:6px 14px;border-radius:999px;font-size:0.74rem;">
+                Ketuk layar / tekan Spasi untuk <strong>LOMPAT</strong> menghindari Batu, Oli &amp; Burung!
+            </span>
+        </div>
+
+        <div class="game-bottom-controls">
+            <button id="game-jump-btn" type="button" class="btn-gold" style="padding:13px 32px;font-size:0.95rem;">
+                <span>⬆️</span>
+                <span>LOMPAT</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="wedding-gameover-modal">
+        <div class="emerald-card" style="max-width:380px;width:100%;padding:28px 24px;text-align:center;">
+            <div style="font-size:2.4rem;margin-bottom:6px;">💥🤵👰</div>
+            <h3 class="font-title gold-gradient-text" style="font-size:1.5rem;margin-bottom:6px;">Game Over!</h3>
+            <p id="gameover-reason-text" style="font-size:0.86rem;color:var(--ivory-muted);margin-bottom:14px;">
+                Mobil pengantin wanita menabrak rintangan dan berhasil dikejar mempelai pria!
+            </p>
+            <div style="background:rgba(5,19,14,0.82);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:12px;margin-bottom:18px;">
+                <div style="font-size:0.75rem;color:var(--ivory-muted);">Skor Akhir</div>
+                <div id="gameover-final-score" class="font-title gold-gradient-text" style="font-size:1.85rem;font-weight:700;">0</div>
+            </div>
+            <div style="display:flex;gap:10px;">
+                <button id="retry-wedding-game-btn" type="button" class="btn-gold" style="flex:1;padding:12px;">
+                    <span>🔄</span>
+                    <span>Main Lagi</span>
+                </button>
+                <button id="close-gameover-btn" type="button" class="btn-outline-gold" style="flex:1;">
+                    <span>Kembali</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- =====================================================================
@@ -966,12 +1100,10 @@
                     </p>
                     <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);margin-top:4px;position:relative;z-index:2;">
                         Bapak Sahe <span style="color:var(--gold-light);font-weight:400;">(Almarhum)</span>
-                        </p>
-                    <p style="font-size:1.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">
-                    &
                     </p>
-                    <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">
-                        Ibu Fatimah
+                    <p style="font-size:1.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">&
+                    </p>
+                    <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">Ibu Fatimah
                     </p>
                 </article>
 
@@ -1020,11 +1152,9 @@
                     <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);margin-top:4px;position:relative;z-index:2;">
                         Bapak Tosan
                     </p>
+                    <p style="font-size:1.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">&
                     </p>
-                    <p style="font-size:1.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">
-                    &
-                    <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">
-                        Ibu Mayunah
+                    <p style="font-size:0.95rem;font-weight:600;color:var(--ivory-warm);position:relative;z-index:2;">Ibu Mayunah
                     </p>
                 </article>
             </div>
@@ -1186,13 +1316,12 @@
                 </div>
                 <div class="tamu-item">
                     <span class="tamu-num">6</span>
-                    <span style="font-weight:600;color:var(--ivory-warm);">Husnul Khotimah</span>
+                   <span style="font-weight:600;color:var(--ivory-warm);">Husnul Khotimah</span>
                 </div>
                 <div class="tamu-item">
-                   <span class="tamu-num">7</span>
-                   <span style="font-weight:600;color:var(--ivory-warm);">Habibah</span>
-                </div>
-        </div>
+                    <span class="tamu-num">7</span>
+                    <span style="font-weight:600;color:var(--ivory-warm);">Habibah</span>
+            </div>
         </section>
 
         <!-- BAGIAN F: KONFIRMASI KEHADIRAN (RSVP WHATSAPP) & DOA RESTU -->
@@ -1724,6 +1853,14 @@
             } else if (e.touches.length === 1) {
                 const tx = e.touches[0].clientX;
                 const ty = e.touches[0].clientY;
+                if (weddingGame.active) {
+                    triggerCarJump();
+                    return;
+                }
+                if (isClickOnCouple(tx, ty)) {
+                    startWeddingGame();
+                    return;
+                }
                 if (isClickOnPondNeon(tx, ty)) {
                     triggerPondFishAndLoveBurst(performance.now());
                 }
@@ -1785,6 +1922,244 @@
 
         const burstPetals = [];
         let pondNeonHitbox = { x: 0, y: 0, w: 0, h: 0 };
+
+        // =====================================================================
+        // STATE & EFEK SUARA GAME RUNNING PENGANTIN (KLIK MANTEN BERJALAN)
+        // =====================================================================
+        let coupleHitbox = { x: 0, y: 0, w: 0, h: 0 };
+        let weddingGame = {
+            active: false,
+            over: false,
+            score: 0,
+            best: 0,
+            speed: 0.145,
+            carY: 0,
+            carVy: 0,
+            isJumping: false,
+            wasInAir: false,
+            groomDist: 2.35,
+            obstacles: [],
+            spawnTimer: 0,
+            shakeTime: 0,
+            crashParticles: []
+        };
+
+        function getSfxCtx() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return null;
+            if (!audioCtx) audioCtx = new AudioContextClass();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        // Efek Suara Lompat
+        function playJumpSound() {
+            try {
+                const ctx = getSfxCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.exponentialRampToValueAtTime(620, now + 0.18);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.23);
+            } catch (e) {}
+        }
+
+        // Efek Suara Jatuh / Mendarat di Jalan
+        function playLandSound() {
+            try {
+                const ctx = getSfxCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(165, now);
+                osc.frequency.exponentialRampToValueAtTime(58, now + 0.14);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.17);
+            } catch (e) {}
+        }
+
+        // Efek Suara Tertabrak (Batu / Oli Terpeleset / Burung)
+        function playCrashSound(type) {
+            try {
+                const ctx = getSfxCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (type === 'oli') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.22);
+                    osc.frequency.exponentialRampToValueAtTime(420, now + 0.38);
+                    osc.frequency.exponentialRampToValueAtTime(90, now + 0.55);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                } else {
+                    const bufferSize = ctx.sampleRate * 0.38;
+                    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const data = noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.12));
+                    }
+                    const noise = ctx.createBufferSource();
+                    noise.buffer = noiseBuffer;
+                    const nGain = ctx.createGain();
+                    nGain.gain.setValueAtTime(0.32, now);
+                    nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                    noise.connect(nGain);
+                    nGain.connect(ctx.destination);
+                    noise.start(now);
+
+                    const boom = ctx.createOscillator();
+                    const bGain = ctx.createGain();
+                    boom.type = 'sawtooth';
+                    boom.frequency.setValueAtTime(140, now);
+                    boom.frequency.exponentialRampToValueAtTime(38, now + 0.42);
+                    bGain.gain.setValueAtTime(0.28, now);
+                    bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    boom.connect(bGain);
+                    bGain.connect(ctx.destination);
+                    boom.start(now);
+                    boom.stop(now + 0.46);
+                }
+            } catch (e) {}
+        }
+
+        function startWeddingGame() {
+            weddingGame.active = true;
+            weddingGame.over = false;
+            weddingGame.score = 0;
+            weddingGame.speed = 0.15;
+            weddingGame.carY = 0;
+            weddingGame.carVy = 0;
+            weddingGame.isJumping = false;
+            weddingGame.wasInAir = false;
+            weddingGame.groomDist = 2.4;
+            weddingGame.obstacles = [];
+            weddingGame.spawnTimer = 1.1;
+            weddingGame.shakeTime = 0;
+            weddingGame.crashParticles = [];
+
+            targetYaw = 0;
+            targetPitch = 0.06;
+            targetZoom = 1.0;
+
+            document.body.classList.add('wedding-game-active');
+            document.getElementById('wedding-gameover-modal').classList.remove('show');
+            document.getElementById('game-score-val').textContent = '0';
+            playJumpSound();
+            showToast('🚗💨 Pengantin wanita tancap gas! Hindari Batu, Oli & Burung!');
+        }
+
+        function stopWeddingGame() {
+            weddingGame.active = false;
+            weddingGame.over = false;
+            document.body.classList.remove('wedding-game-active');
+            document.getElementById('wedding-gameover-modal').classList.remove('show');
+        }
+
+        function triggerCarJump() {
+            if (!weddingGame.active || weddingGame.over) return;
+            if (!weddingGame.isJumping) {
+                weddingGame.isJumping = true;
+                weddingGame.wasInAir = true;
+                weddingGame.carVy = 0.245;
+                playJumpSound();
+                const pCar = project3D(0, 0.2, 6.2);
+                if (pCar) spawnPetalBurst(pCar.sx, pCar.sy, 12);
+            }
+        }
+
+        function triggerWeddingGameOver(reasonType, labelText) {
+            if (weddingGame.over) return;
+            weddingGame.over = true;
+            weddingGame.shakeTime = 0.55;
+            weddingGame.groomDist = 0.85;
+            playCrashSound(reasonType);
+
+            const finalScore = Math.floor(weddingGame.score);
+            if (finalScore > weddingGame.best) {
+                weddingGame.best = finalScore;
+                document.getElementById('game-best-val').textContent = String(weddingGame.best);
+            }
+
+            const pCar = project3D(0, weddingGame.carY + 0.4, 6.2);
+            if (pCar) {
+                spawnPetalBurst(pCar.sx, pCar.sy, 32);
+                for (let k = 0; k < 22; k++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = 2 + Math.random() * 5;
+                    weddingGame.crashParticles.push({
+                        x: pCar.sx,
+                        y: pCar.sy,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 2,
+                        r: 4 + Math.random() * 6,
+                        alpha: 1,
+                        color: reasonType === 'oli' ? '#1e293b' : (k % 2 === 0 ? '#f97316' : '#facc15')
+                    });
+                }
+            }
+
+            setTimeout(() => {
+                document.getElementById('gameover-reason-text').textContent = labelText;
+                document.getElementById('gameover-final-score').textContent = String(finalScore);
+                document.getElementById('wedding-gameover-modal').classList.add('show');
+            }, 480);
+        }
+
+        function isClickOnCouple(sx, sy) {
+            if (weddingGame.active) return false;
+            if (!coupleHitbox.w || !coupleHitbox.h) return false;
+            return (
+                Math.abs(sx - coupleHitbox.x) <= coupleHitbox.w * 0.7 &&
+                Math.abs(sy - coupleHitbox.y) <= coupleHitbox.h * 0.65
+            );
+        }
+
+        document.getElementById('game-jump-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerCarJump();
+        });
+        document.getElementById('exit-wedding-game-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            stopWeddingGame();
+        });
+        document.getElementById('retry-wedding-game-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            startWeddingGame();
+        });
+        document.getElementById('close-gameover-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            stopWeddingGame();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (weddingGame.active && (e.code === 'Space' || e.code === 'ArrowUp')) {
+                e.preventDefault();
+                triggerCarJump();
+            }
+        });
+
         let fishShowUntil = 0;
         const loveBubbles = [];
         const scatteredFlowers = [];
@@ -1852,6 +2227,14 @@
         }
 
         canvas3d.addEventListener('click', (e) => {
+            if (weddingGame.active) {
+                triggerCarJump();
+                return;
+            }
+            if (isClickOnCouple(e.clientX, e.clientY)) {
+                startWeddingGame();
+                return;
+            }
             if (isClickOnPondNeon(e.clientX, e.clientY)) {
                 triggerPondFishAndLoveBurst(performance.now());
             }
@@ -2025,12 +2408,37 @@
         function renderScene(timeMs) {
             const t = timeMs * 0.001;
 
-            if (!isDragging) {
+            if (weddingGame.active) {
+                targetYaw = 0;
+                targetPitch = 0.06;
+                if (!weddingGame.over) {
+                    const roadStep = weddingGame.speed;
+                    for (let i = 0; i < pillarZs.length; i++) {
+                        pillarZs[i] -= roadStep;
+                        if (pillarZs[i] < 1.8) pillarZs[i] += 18.5;
+                    }
+                    for (let i = 0; i < vineFlowers.length; i++) {
+                        vineFlowers[i].z -= roadStep;
+                        if (vineFlowers[i].z < 1.6) vineFlowers[i].z += 18.5;
+                    }
+                    for (let i = 0; i < fairyLights.length; i++) {
+                        fairyLights[i].z -= roadStep;
+                        if (fairyLights[i].z < 1.8) fairyLights[i].z += 18.5;
+                    }
+                }
+            } else if (!isDragging) {
                 targetYaw = Math.sin(t * 0.25) * 0.055;
             }
             camYaw += (targetYaw - camYaw) * 0.06;
             camPitch += (targetPitch - camPitch) * 0.06;
             camZoom += (targetZoom - camZoom) * 0.08;
+
+            ctx3d.save();
+            if (weddingGame.shakeTime > 0) {
+                weddingGame.shakeTime -= 0.016;
+                const mag = weddingGame.shakeTime * 18;
+                ctx3d.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+            }
 
             // 1. Langit Senja / Malam Syawal Zamrud & Cahaya Bulan Emas
             const skyGrad = ctx3d.createLinearGradient(0, 0, 0, H);
@@ -2076,7 +2484,7 @@
 
                 // Tulisan "happy wedding Dila & samsul" melekat & mengikuti skala kubahnya
                 const pulse = 0.85 + 0.15 * Math.sin(t * 3.5);
-                const domeScaleFactor = domeRadius / 115; // Skala relatif terhadap ukuran kubah
+                const domeScaleFactor = domeRadius / 115;
                 const neonCenterX = domeBase.sx + domeTiltX * 0.5;
                 const neonCenterY = domeBase.sy - domeRadius * 0.42;
 
@@ -2324,6 +2732,221 @@
                 });
             }
 
+            // 5. Sosok 3D Pengantin (Mode Berjalan Normal vs Mode Game Mobil & Kejaran)
+            if (weddingGame.active) {
+                const carZ = 6.2;
+
+                if (!weddingGame.over) {
+                    weddingGame.score += 0.18;
+                    weddingGame.speed = Math.min(0.26, 0.15 + weddingGame.score * 0.00012);
+                    document.getElementById('game-score-val').textContent = String(Math.floor(weddingGame.score));
+
+                    if (weddingGame.isJumping || weddingGame.carY > 0) {
+                        weddingGame.carY += weddingGame.carVy;
+                        weddingGame.carVy -= 0.0135;
+                        if (weddingGame.carY <= 0) {
+                            weddingGame.carY = 0;
+                            weddingGame.carVy = 0;
+                            weddingGame.isJumping = false;
+                            if (weddingGame.wasInAir) {
+                                weddingGame.wasInAir = false;
+                                playLandSound();
+                                const pLand = project3D(0, 0.05, carZ);
+                                if (pLand) spawnPetalBurst(pLand.sx, pLand.sy, 10);
+                            }
+                        }
+                    }
+
+                    weddingGame.spawnTimer -= 0.016;
+                    if (weddingGame.spawnTimer <= 0) {
+                        const types = ['batu', 'oli', 'burung'];
+                        const chosen = types[Math.floor(Math.random() * types.length)];
+                        weddingGame.obstacles.push({
+                            type: chosen,
+                            z: 19.5,
+                            y: chosen === 'burung' ? 0.85 : 0.0,
+                            wingPhase: Math.random() * Math.PI * 2
+                        });
+                        weddingGame.spawnTimer = Math.max(1.05, 1.85 - weddingGame.score * 0.0012);
+                    }
+                }
+
+                for (let oi = weddingGame.obstacles.length - 1; oi >= 0; oi--) {
+                    const obs = weddingGame.obstacles[oi];
+                    if (!weddingGame.over) {
+                        obs.z -= weddingGame.speed * (obs.type === 'burung' ? 1.18 : 1.0);
+                    }
+                    if (obs.z < 1.5) {
+                        weddingGame.obstacles.splice(oi, 1);
+                        continue;
+                    }
+
+                    if (!weddingGame.over && Math.abs(obs.z - carZ) < 0.48) {
+                        if (obs.type === 'batu' && weddingGame.carY < 0.34) {
+                            triggerWeddingGameOver('batu', 'Ups! Mobil pengantin wanita menabrak BATU di jalan berbunga dan terkejar mempelai pria!');
+                        } else if (obs.type === 'oli' && weddingGame.carY < 0.18) {
+                            triggerWeddingGameOver('oli', 'Licin! Mobil pengantin wanita terpeleset OLI di jalan dan berhasil dikejar mempelai pria!');
+                        } else if (obs.type === 'burung' && weddingGame.carY > 0.32 && weddingGame.carY < 1.25) {
+                            triggerWeddingGameOver('burung', 'Aduh! Mobil melompat dan menabrak BURUNG yang terbang rendah!');
+                        }
+                    }
+
+                    drawQueue.push({
+                        z: obs.z,
+                        draw: () => {
+                            const po = project3D(0, obs.y, obs.z);
+                            if (!po) return;
+                            const s = po.scale;
+
+                            if (obs.type === 'batu') {
+                                const rw = Math.max(14, 0.44 * s);
+                                const rh = Math.max(10, 0.28 * s);
+                                const grad = ctx3d.createLinearGradient(0, po.sy - rh, 0, po.sy);
+                                grad.addColorStop(0, '#78716c');
+                                grad.addColorStop(1, '#292524');
+                                ctx3d.fillStyle = grad;
+                                ctx3d.strokeStyle = '#d6d3d1';
+                                ctx3d.lineWidth = 1.2;
+                                ctx3d.beginPath();
+                                ctx3d.ellipse(po.sx, po.sy - rh * 0.4, rw, rh, 0, Math.PI, 0);
+                                ctx3d.closePath();
+                                ctx3d.fill();
+                                ctx3d.stroke();
+                            } else if (obs.type === 'oli') {
+                                const ow = Math.max(18, 0.56 * s);
+                                const oh = Math.max(6, 0.14 * s);
+                                ctx3d.fillStyle = '#090d16';
+                                ctx3d.strokeStyle = 'rgba(168, 85, 247, 0.65)';
+                                ctx3d.lineWidth = 1.2;
+                                ctx3d.beginPath();
+                                ctx3d.ellipse(po.sx, po.sy, ow, oh, 0, 0, Math.PI * 2);
+                                ctx3d.fill();
+                                ctx3d.stroke();
+                                ctx3d.fillStyle = 'rgba(56, 189, 248, 0.35)';
+                                ctx3d.beginPath();
+                                ctx3d.ellipse(po.sx - ow * 0.2, po.sy - oh * 0.15, ow * 0.35, oh * 0.35, 0, 0, Math.PI * 2);
+                                ctx3d.fill();
+                            } else if (obs.type === 'burung') {
+                                const flap = Math.sin(t * 14 + obs.wingPhase) * 0.35 * s;
+                                const br = Math.max(6, 0.16 * s);
+                                ctx3d.fillStyle = '#f59e0b';
+                                ctx3d.beginPath();
+                                ctx3d.ellipse(po.sx, po.sy, br * 1.1, br * 0.65, 0, 0, Math.PI * 2);
+                                ctx3d.fill();
+                                ctx3d.strokeStyle = '#fef08a';
+                                ctx3d.lineWidth = Math.max(2, 0.045 * s);
+                                ctx3d.beginPath();
+                                ctx3d.moveTo(po.sx - br * 2.2, po.sy - flap);
+                                ctx3d.quadraticCurveTo(po.sx, po.sy - br * 0.5, po.sx + br * 2.2, po.sy - flap);
+                                ctx3d.stroke();
+                            }
+                        }
+                    });
+                }
+
+                // Mobil Pengantin Wanita
+                drawQueue.push({
+                    z: carZ,
+                    draw: () => {
+                        const baseShadow = project3D(0, 0.01, carZ);
+                        const baseCar = project3D(0, weddingGame.carY, carZ);
+                        if (!baseCar) return;
+                        const s = baseCar.scale;
+                        const cx = baseCar.sx;
+                        const cy = baseCar.sy;
+
+                        if (baseShadow) {
+                            const shScale = Math.max(0.55, 1 - weddingGame.carY * 0.35);
+                            ctx3d.fillStyle = 'rgba(0,0,0,0.45)';
+                            ctx3d.beginPath();
+                            ctx3d.ellipse(baseShadow.sx, baseShadow.sy, 0.68 * baseShadow.scale * shScale, 0.18 * baseShadow.scale * shScale, 0, 0, Math.PI * 2);
+                            ctx3d.fill();
+                        }
+
+                        ctx3d.fillStyle = '#fdfaf3';
+                        ctx3d.beginPath();
+                        ctx3d.arc(cx, cy - 0.88 * s, 0.14 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+                        ctx3d.fillStyle = '#d4af37';
+                        ctx3d.beginPath();
+                        ctx3d.arc(cx, cy - 1.01 * s, 0.045 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+
+                        const carGrad = ctx3d.createLinearGradient(cx - 0.55 * s, cy - 0.65 * s, cx + 0.55 * s, cy - 0.1 * s);
+                        carGrad.addColorStop(0, '#f4b8c8');
+                        carGrad.addColorStop(0.5, '#d97c96');
+                        carGrad.addColorStop(1, '#9d4edd');
+                        ctx3d.fillStyle = carGrad;
+                        ctx3d.strokeStyle = '#f6e29c';
+                        ctx3d.lineWidth = Math.max(1.5, 0.03 * s);
+                        ctx3d.beginPath();
+                        ctx3d.roundRect(cx - 0.54 * s, cy - 0.64 * s, 1.08 * s, 0.46 * s, 0.14 * s);
+                        ctx3d.fill();
+                        ctx3d.stroke();
+
+                        ctx3d.fillStyle = 'rgba(224, 242, 254, 0.65)';
+                        ctx3d.beginPath();
+                        ctx3d.roundRect(cx - 0.36 * s, cy - 0.78 * s, 0.72 * s, 0.22 * s, 0.08 * s);
+                        ctx3d.fill();
+
+                        ctx3d.fillStyle = '#111827';
+                        ctx3d.fillRect(cx - 0.52 * s, cy - 0.24 * s, 0.18 * s, 0.22 * s);
+                        ctx3d.fillRect(cx + 0.34 * s, cy - 0.24 * s, 0.18 * s, 0.22 * s);
+
+                        ctx3d.fillStyle = '#ef4444';
+                        ctx3d.beginPath();
+                        ctx3d.arc(cx - 0.42 * s, cy - 0.42 * s, 0.06 * s, 0, Math.PI * 2);
+                        ctx3d.arc(cx + 0.42 * s, cy - 0.42 * s, 0.06 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+                        drawHeartShape(ctx3d, cx, cy - 0.40 * s, 0.24 * s, '#fff0f6', 0.95);
+                    }
+                });
+
+                // Mempelai Pria Mengejar di Belakang Mobil
+                const groomZ = carZ - weddingGame.groomDist;
+                drawQueue.push({
+                    z: groomZ,
+                    draw: () => {
+                        const runCycle = Math.sin(t * 14);
+                        const bob = Math.abs(runCycle) * 0.06;
+                        const pg = project3D(Math.sin(t * 5) * 0.16, bob, groomZ);
+                        if (!pg) return;
+                        const s = pg.scale;
+                        const gx = pg.sx;
+                        const gy = pg.sy;
+
+                        ctx3d.fillStyle = 'rgba(0,0,0,0.35)';
+                        ctx3d.beginPath();
+                        ctx3d.ellipse(gx, gy, 0.28 * s, 0.08 * s, 0, 0, Math.PI * 2);
+                        ctx3d.fill();
+
+                        ctx3d.strokeStyle = '#e8e2d5';
+                        ctx3d.lineWidth = Math.max(2, 0.065 * s);
+                        ctx3d.beginPath();
+                        ctx3d.moveTo(gx - 0.05 * s, gy - 0.55 * s);
+                        ctx3d.lineTo(gx - 0.07 * s, gy - (0.04 + Math.max(0, runCycle) * 0.14) * s);
+                        ctx3d.moveTo(gx + 0.05 * s, gy - 0.55 * s);
+                        ctx3d.lineTo(gx + 0.07 * s, gy - (0.04 + Math.max(0, -runCycle) * 0.14) * s);
+                        ctx3d.stroke();
+
+                        ctx3d.fillStyle = '#fdfaf3';
+                        ctx3d.beginPath();
+                        ctx3d.roundRect(gx - 0.15 * s, gy - 1.20 * s, 0.30 * s, 0.70 * s, 0.08 * s);
+                        ctx3d.fill();
+                        ctx3d.fillStyle = '#d4af37';
+                        ctx3d.fillRect(gx - 0.15 * s, gy - 0.72 * s, 0.30 * s, 0.13 * s);
+
+                        ctx3d.fillStyle = '#1c1917';
+                        ctx3d.beginPath();
+                        ctx3d.arc(gx, gy - 1.33 * s, 0.11 * s, 0, Math.PI * 2);
+                        ctx3d.fill();
+                        ctx3d.fillStyle = '#111815';
+                        ctx3d.fillRect(gx - 0.11 * s, gy - 1.48 * s, 0.22 * s, 0.11 * s);
+                        ctx3d.fillStyle = '#d4af37';
+                        ctx3d.fillRect(gx - 0.11 * s, gy - 1.39 * s, 0.22 * s, 0.02 * s);
+                    }
+                });
+            } else {
             // 5. Sosok 3D Sepasang Pengantin Muslim & Muslimah Berjalan Maju, Berbelok Memutar, lalu Berjalan ke Belakang
             if (coupleState === 'forward') {
                 coupleZ -= 0.013;
@@ -2479,8 +3102,16 @@
                         ctx3d.arc(cx - 0.025 * s, cy - 0.88 * s, 0.035 * s, 0, Math.PI * 2);
                         ctx3d.fill();
                     }
+
+                    coupleHitbox = {
+                        x: cx,
+                        y: cy - 0.78 * s,
+                        w: Math.max(58, 0.95 * s),
+                        h: Math.max(85, 1.55 * s)
+                    };
                 }
             });
+            }
 
             // 6. Kelopak Bunga 3D Gugur di Udara
             for (let i = 0; i < fallingPetals3D.length; i++) {
@@ -2770,6 +3401,26 @@
                 ctx3d.restore();
             }
 
+            for (let ci = weddingGame.crashParticles.length - 1; ci >= 0; ci--) {
+                const cp = weddingGame.crashParticles[ci];
+                cp.x += cp.vx;
+                cp.y += cp.vy;
+                cp.vy += 0.18;
+                cp.alpha -= 0.022;
+                if (cp.alpha <= 0) {
+                    weddingGame.crashParticles.splice(ci, 1);
+                    continue;
+                }
+                ctx3d.save();
+                ctx3d.globalAlpha = cp.alpha;
+                ctx3d.fillStyle = cp.color;
+                ctx3d.beginPath();
+                ctx3d.arc(cp.x, cp.y, cp.r, 0, Math.PI * 2);
+                ctx3d.fill();
+                ctx3d.restore();
+            }
+
+            ctx3d.restore();
             requestAnimationFrame(renderScene);
         }
 
